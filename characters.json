@@ -83,26 +83,12 @@
     "model": "models/mudali-kolama.glb",
     "anchor": "mudali-kolama"
   },
-  "hevaya-kolama": {
-    "name": "Hevaya Kolama",
-    "description": "A battle-scarred soldier mask carved with asymmetrical wounds and fierce eyes, marching in formation to mock military bravado and recount stories from the frontier.",
-    "category": "kolam.html",
-    "model": "models/hevaya-kolama.glb",
-    "anchor": "hevaya-kolama"
-  },
   "nonchi-akka": {
     "name": "Nonchi Akka",
     "description": "A beloved comedic elder character featuring an exaggerated toothy grin and colorful headdress, renowned for lively improvisation with the audience.",
     "category": "kolam.html",
     "model": "models/nonchi-akka.glb",
     "anchor": "nonchi-kolama"
-  },
-  "sinha-kolama": {
-    "name": "Sinha Kolama",
-    "description": "A sculptural lion mask with a golden carved mane and fierce jaws, symbolizing ancestral Sinhala strength and concluding the night-long Kolam cycle.",
-    "category": "kolam.html",
-    "model": "models/sinha-kolama.glb",
-    "anchor": "sinha-kolama"
   },
   "pandam-paliya": {
     "name": "Pandam Paliya",
@@ -285,5 +271,12 @@
     "category": "sanni-yakuma.html",
     "model": "models/maru-sanniya.glb",
     "anchor": "sanni-18"
+  },
+  "police-kolama": {
+    "name": "Police Kolama",
+    "description": "A police officer character in the Kolam folk drama.",
+    "category": "kolam.html",
+    "model": "models/police-kolama.glb",
+    "anchor": "police-kolama"
   }
 }
