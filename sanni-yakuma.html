@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sanni Yakuma — WES AR Mask Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#7D1017',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E2A2B',
+        'light-on-primary-container': '#FFB9B4',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD8A42',
+        'light-on-secondary-container': '#682C00',
+        'light-tertiary': '#00464C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F67',
+        'light-on-tertiary-container': '#8FD6DF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E0D8D5',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EEE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-surface-variant': '#FCDBD8',
+        'light-on-surface-variant': '#58413F',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBC',
+        'light-inverse-surface': '#33302D',
+        'light-inverse-on-surface': '#F7EFEB',
+        'light-inverse-primary': '#FFB3AE',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB3AE',
+        'dark-on-primary': '#68000C',
+        'dark-primary-container': '#9E2A2B',
+        'dark-on-primary-container': '#FFB9B4',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#8BD2DB',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#005F67',
+        'dark-on-tertiary-container': '#8FD6DF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161311',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-dim': '#161311',
+        'dark-surface-bright': '#3C3836',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#E9E1DD',
+        'dark-surface-variant': '#58413F',
+        'dark-on-surface-variant': '#DFBFBC',
+        'dark-outline': '#A78A88',
+        'dark-outline-variant': '#58413F',
+        'dark-inverse-surface': '#E9E1DD',
+        'dark-inverse-on-surface': '#33302D',
+        'dark-inverse-primary': '#AB3333',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Faustina"', 'sans-serif'],
+        'headline': ['"Faustina"', 'sans-serif'],
+        'title': ['"Faustina"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Faustina:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .horizontal-gallery::-webkit-scrollbar { height: 8px; }
+    .horizontal-gallery::-webkit-scrollbar-track { background: #F4ECE8; border-radius: 9999px; }
+    .horizontal-gallery::-webkit-scrollbar-thumb { background: #8B716F; border-radius: 9999px; }
+  </style>
+<style>.wes-ar-link{display:block;margin:12px 24px 24px;padding:12px;text-align:center;background:#7D1017;color:white;border-radius:8px;font-weight:600}.wes-qr{width:100px!important;height:100px!important}article[id]{max-width:calc(100vw - 40px)}</style></head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Shared Header (Shell Parity) -->
+<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+<div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+<a class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded" href="index.html">
+<div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-title-lg">masks</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">WES</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">AR Heritage Archive</span>
+</div>
+</a>
+<nav aria-label="Primary categories" class="hidden md:flex items-center gap-gutter-lg">
+<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="index.html">
+<span data-design-text-token="label-lg">Home</span>
+</a>
+<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="raksha.html">
+<span data-design-text-token="label-lg">Raksha</span>
+</a>
+<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="kolam.html">
+<span data-design-text-token="label-lg">Kolam</span>
+</a>
+<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="ata-paliya.html">
+<span data-design-text-token="label-lg">Ata Paliya</span>
+</a>
+<a aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-gutter-xs" href="sanni-yakuma.html">
+<span data-design-text-token="label-lg">Sanni Yakuma</span>
+</a>
+</nav>
+<div class="flex items-center gap-gutter-sm">
+<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-label-lg text-light-tertiary">public</span>
+<span data-design-text-token="label-sm">Open Web · No Login</span>
+</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1">
+<!-- Category Header & Controls -->
+<section class="max-w-7xl mx-auto px-page-margin pt-gutter-xl pb-gutter-lg">
+<div class="flex flex-col gap-gutter-md">
+<nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+<a class="hover:text-light-primary" href="index.html">Home</a>
+<span aria-hidden="true">/</span>
+<span class="text-light-on-surface">Sanni Yakuma</span>
+</nav>
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm">
+<h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface" data-design-text-token="display-lg">Sanni Yakuma</h1>
+<span class="font-mono text-mono-sm px-gutter-md py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant" data-design-text-token="mono-sm">18 Sub-categories</span>
+</div>
+<p class="font-body text-body-lg text-light-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+                The eighteen traditional healing ritual masks (Daha-Ata Sanniya), each personifying specific physical or mental ailments. Scroll horizontally to inspect every mask and scan its rectangular QR box for AR.
+              </p>
+</div>
+<!-- Horizontal Scroll Arrow Controls -->
+<div class="flex items-center gap-gutter-sm shrink-0">
+<!-- COMPONENT: button-icon -->
+<button aria-label="Scroll previous Sanni mask" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" id="scroll-prev" type="button">
+<span class="material-symbols-outlined text-title-md">arrow_back</span>
+</button>
+<button aria-label="Scroll next Sanni mask" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" id="scroll-next" type="button">
+<span class="material-symbols-outlined text-title-md">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Quick-Jump Group Chips -->
+<div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+<!-- COMPONENT: chip-action -->
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#sanni-01">
+<span data-design-text-token="label-sm">01 · Bhuta</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#sanni-05">
+<span data-design-text-token="label-sm">05 · Vatha</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#sanni-08">
+<span data-design-text-token="label-sm">08 · Kana</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#sanni-12">
+<span data-design-text-token="label-sm">12 · Gini Jala</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#sanni-16">
+<span data-design-text-token="label-sm">16 · Naga</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#sanni-18">
+<span data-design-text-token="label-sm">18 · Maru</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Horizontal Scroll Sub-Category Gallery (All 18 Sanni Yakuma Masks) -->
+<section aria-label="Sanni Yakuma 18 masks horizontal gallery" class="max-w-7xl mx-auto px-page-margin pb-section">
+<div class="horizontal-gallery flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-gutter-lg pb-gutter-lg" id="sanni-track">
+<!-- Cards populated cleanly via inline script or static markup; using static markup for instant zero-JS render -->
+<!-- 1. Bhuta Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-01" style="flex: 0 0 440px;">
+<div>
+<img alt="Bhuta Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAjAiRjp9DYBW75TH6Q7VZRuqxqRCJmDzdTV7ra1EQ9gba005PXFb2q0qQ2RMpJSaOhyYp9rdyzaY2_89ytHU_xjmoz4F2Memr6Dr-pgLi1aHmhz_MLNQIY3uOwab7d1XsClWh965vfd1fLmzUjz2zVLwd3U-MCwExRX4GqgCwIwaW_lNx_x8U3jaa1yhgNhHXo91mMXrydwfk5R5MaSliUU2D3hBhSQyCk9QbhrnfoYIAIkCFl"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Bhuta Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">01 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Mental derangement, listlessness, and spirit possession.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Bhuta Sanniya" class="wes-qr" data-character="bhuta-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-01</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=bhuta-sanniya">View character in AR</a></article>
+<!-- 2. Abhuta Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-02" style="flex: 0 0 440px;">
+<div>
+<img alt="Abhuta Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrB6OhEFfZTLvdCRk6BrwB10ps5pCxtN97rCfEXIfTsb6gv43c1_d4bOQDhIAOYjfUQNQEnVzN5srqAngHIKYjUUOVxSH5TbMCkgOauZP_R6_TREM44-KV9MAlQjdGC9W4M0mREyiC2b5IvGyKxbYKfQy8srWtVGQPWB5cllLSnXlfTYd3Sz3IRVAE-OFPsZHK3zv12A7eTxzYt5PE9TpYJKEOKv0XXgzir8-2GZF9vtBS6Tghmp7MhALG4w"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Abhuta Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">02 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Non-spirit-related insanity, fainting, and unconsciousness.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Abhuta Sanniya" class="wes-qr" data-character="abhuta-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-02</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=abhuta-sanniya">View character in AR</a></article>
+<!-- 3. Amukku Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-03" style="flex: 0 0 440px;">
+<div>
+<img alt="Amukku Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCbztI_RNzI5sex0MfFfLnohWv2w5MBsNvYn7ktAsDEoX8jMJrWH8IDF-7aBo7Rbr22KDpxljbqEvDxe769eB8oE21at_EeD0B0JIlpH9L6Kq5GTTex4ZHa5ncA6xWzsgs3bbRwg5mo7xS6ChAYv865MdusbdJ6yj0dVkXHAWsNUx2QOIGcJmDEfn-UBYSzU2kG7vtss9OsQ4cquqTEdz2hJWweAuhj0o95Qkc-ybpOWLYzYXg"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Amukku Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">03 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Vomiting, stomach cramps, and body twisting/trembling.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Amukku Sanniya" class="wes-qr" data-character="amukku-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-03</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=amukku-sanniya">View character in AR</a></article>
+<!-- 4. Vedi Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-04" style="flex: 0 0 440px;">
+<div>
+<img alt="Vedi Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDiYKpsVD6fOXaqovpawP4pNw52moj3-m-P0Yd2wTxn7E_0qSlR9OPab7eQcGmNF-vxm4cwKNYDMHaHQ00-9lgRSEskNvrIIiSgUrQ0iQ_6ULkv7R6m3uM56VEnwt0V1kydgtWxIXkqvbcqJbNx_MyBIUUeKjuKgQ2CWUsfxgifFMmCVwq6wpDM3kG6NUFJCyg86EwuKBtbu9Ebox_yBNPeIwuowOqKlSjLCJfdSRT_j-H06zY"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Vedi Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">04 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Fever, boils, and ailments linked to hunting and forest spirits.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Vedi Sanniya" class="wes-qr" data-character="vedi-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-04</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=vedi-sanniya">View character in AR</a></article>
+<!-- 5. Vatha Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-05" style="flex: 0 0 440px;">
+<div>
+<img alt="Vatha Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAjAiRjp9DYBW75TH6Q7VZRuqxqRCJmDzdTV7ra1EQ9gba005PXFb2q0qQ2RMpJSaOhyYp9rdyzaY2_89ytHU_xjmoz4F2Memr6Dr-pgLi1aHmhz_MLNQIY3uOwab7d1XsClWh965vfd1fLmzUjz2zVLwd3U-MCwExRX4GqgCwIwaW_lNx_x8U3jaa1yhgNhHXo91mMXrydwfk5R5MaSliUU2D3hBhSQyCk9QbhrnfoYIAIkCFl"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Vatha Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">05 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Paralysis, rheumatism, flatulence, and shaking limbs.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Vatha Sanniya" class="wes-qr" data-character="vatha-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-05</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=vatha-sanniya">View character in AR</a></article>
+<!-- 6. Pith Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-06" style="flex: 0 0 440px;">
+<div>
+<img alt="Pith Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDQfKJHY0458vLEoDJ-QPJbpdIFBe1oAS73umH4dVpHunMsthn3Ck0rat-KKIjhNfuc7SVHs355sWv4DY7Z0yNei6IF9992BxddJm-CknGcWnjz1TA-LxlATzLtbb0b-hnL3wxATB2HYnUZyYv8jG5Aor3uYD5WwAbxOhYR7yHU8QYxxsVJyv_FYRLqRnMyRiHQA9gjf4lAKvr-zlVkjOLTcR6KjWIDe8bwiN6uYmF4I-UzXwUdlpNZSg"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Pith Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">06 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Biliousness, liver disorders, and high fever.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Pith Sanniya" class="wes-qr" data-character="pith-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-06</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=pith-sanniya">View character in AR</a></article>
+<!-- 7. Slesma Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-07" style="flex: 0 0 440px;">
+<div>
+<img alt="Slesma Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrB6OhEFfZTLvdCRk6BrwB10ps5pCxtN97rCfEXIfTsb6gv43c1_d4bOQDhIAOYjfUQNQEnVzN5srqAngHIKYjUUOVxSH5TbMCkgOauZP_R6_TREM44-KV9MAlQjdGC9W4M0mREyiC2b5IvGyKxbYKfQy8srWtVGQPWB5cllLSnXlfTYd3Sz3IRVAE-OFPsZHK3zv12A7eTxzYt5PE9TpYJKEOKv0XXgzir8-2GZF9vtBS6Tghmp7MhALG4w"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Slesma Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">07 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Phlegm, respiratory issues, and epilepsy.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Slesma Sanniya" class="wes-qr" data-character="slesma-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-07</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=slesma-sanniya">View character in AR</a></article>
+<!-- 8. Kana Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-08" style="flex: 0 0 440px;">
+<div>
+<img alt="Kana Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBfwkHgFZ36i-RQLpeGUo-EaSU-SSGwBR08GKJmpeHtzolbo267cfWW3XWYJbpbhI4Rbb6w9voa1ASwtKNxMlkkS5BFYPFk_bfjdPvZQryB4nfu6p80oe_GJh2iGU7bjFe-JLdqHCjRo9Gp2iYdQydN3sqgZkwo0uAyFtUCV92aE577ElXXAOoe94-uSTM8KAKqcHBKPSOsTIlteewYriW3ciTWb2b3AkzPA2ytsh33cGqHM3w"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Kana Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">08 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Blindness and severe eye diseases.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Kana Sanniya" class="wes-qr" data-character="kana-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-08</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=kana-sanniya">View character in AR</a></article>
+<!-- 9. Kora Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-09" style="flex: 0 0 440px;">
+<div>
+<img alt="Kora Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCbztI_RNzI5sex0MfFfLnohWv2w5MBsNvYn7ktAsDEoX8jMJrWH8IDF-7aBo7Rbr22KDpxljbqEvDxe769eB8oE21at_EeD0B0JIlpH9L6Kq5GTTex4ZHa5ncA6xWzsgs3bbRwg5mo7xS6ChAYv865MdusbdJ6yj0dVkXHAWsNUx2QOIGcJmDEfn-UBYSzU2kG7vtss9OsQ4cquqTEdz2hJWweAuhj0o95Qkc-ybpOWLYzYXg"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Kora Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">09 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Lameness and paralysis of the legs.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Kora Sanniya" class="wes-qr" data-character="kora-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-09</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=kora-sanniya">View character in AR</a></article>
+<!-- 10. Bihiri Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-10" style="flex: 0 0 440px;">
+<div>
+<img alt="Bihiri Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBfwkHgFZ36i-RQLpeGUo-EaSU-SSGwBR08GKJmpeHtzolbo267cfWW3XWYJbpbhI4Rbb6w9voa1ASwtKNxMlkkS5BFYPFk_bfjdPvZQryB4nfu6p80oe_GJh2iGU7bjFe-JLdqHCjRo9Gp2iYdQydN3sqgZkwo0uAyFtUCV92aE577ElXXAOoe94-uSTM8KAKqcHBKPSOsTIlteewYriW3ciTWb2b3AkzPA2ytsh33cGqHM3w"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Bihiri Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Deafness and loss of hearing.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Bihiri Sanniya" class="wes-qr" data-character="bihiri-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-10</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=bihiri-sanniya">View character in AR</a></article>
+<!-- 11. Golu Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-11" style="flex: 0 0 440px;">
+<div>
+<img alt="Golu Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDiYKpsVD6fOXaqovpawP4pNw52moj3-m-P0Yd2wTxn7E_0qSlR9OPab7eQcGmNF-vxm4cwKNYDMHaHQ00-9lgRSEskNvrIIiSgUrQ0iQ_6ULkv7R6m3uM56VEnwt0V1kydgtWxIXkqvbcqJbNx_MyBIUUeKjuKgQ2CWUsfxgifFMmCVwq6wpDM3kG6NUFJCyg86EwuKBtbu9Ebox_yBNPeIwuowOqKlSjLCJfdSRT_j-H06zY"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Golu Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Dumbness and speech loss.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Golu Sanniya" class="wes-qr" data-character="golu-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-11</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=golu-sanniya">View character in AR</a></article>
+<!-- 12. Gini Jala Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-12" style="flex: 0 0 440px;">
+<div>
+<img alt="Gini Jala Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDQfKJHY0458vLEoDJ-QPJbpdIFBe1oAS73umH4dVpHunMsthn3Ck0rat-KKIjhNfuc7SVHs355sWv4DY7Z0yNei6IF9992BxddJm-CknGcWnjz1TA-LxlATzLtbb0b-hnL3wxATB2HYnUZyYv8jG5Aor3uYD5WwAbxOhYR7yHU8QYxxsVJyv_FYRLqRnMyRiHQA9gjf4lAKvr-zlVkjOLTcR6KjWIDe8bwiN6uYmF4I-UzXwUdlpNZSg"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Gini Jala Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">12 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">High burning fevers, malaria, and severe headaches.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Gini Jala Sanniya" class="wes-qr" data-character="gini-jala-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-12</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=gini-jala-sanniya">View character in AR</a></article>
+<!-- 13. Jala Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-13" style="flex: 0 0 440px;">
+<div>
+<img alt="Jala Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAjAiRjp9DYBW75TH6Q7VZRuqxqRCJmDzdTV7ra1EQ9gba005PXFb2q0qQ2RMpJSaOhyYp9rdyzaY2_89ytHU_xjmoz4F2Memr6Dr-pgLi1aHmhz_MLNQIY3uOwab7d1XsClWh965vfd1fLmzUjz2zVLwd3U-MCwExRX4GqgCwIwaW_lNx_x8U3jaa1yhgNhHXo91mMXrydwfk5R5MaSliUU2D3hBhSQyCk9QbhrnfoYIAIkCFl"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Jala Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">13 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Cholera, dysentery, chills, and watery vomiting.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Jala Sanniya" class="wes-qr" data-character="jala-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-13</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=jala-sanniya">View character in AR</a></article>
+<!-- 14. Gulma Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-14" style="flex: 0 0 440px;">
+<div>
+<img alt="Gulma Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCbztI_RNzI5sex0MfFfLnohWv2w5MBsNvYn7ktAsDEoX8jMJrWH8IDF-7aBo7Rbr22KDpxljbqEvDxe769eB8oE21at_EeD0B0JIlpH9L6Kq5GTTex4ZHa5ncA6xWzsgs3bbRwg5mo7xS6ChAYv865MdusbdJ6yj0dVkXHAWsNUx2QOIGcJmDEfn-UBYSzU2kG7vtss9OsQ4cquqTEdz2hJWweAuhj0o95Qkc-ybpOWLYzYXg"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Gulma Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">14 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Parasitic worms, abdominal swelling, and loss of appetite.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Gulma Sanniya" class="wes-qr" data-character="gulma-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-14</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=gulma-sanniya">View character in AR</a></article>
+<!-- 15. Demala Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-15" style="flex: 0 0 440px;">
+<div>
+<img alt="Demala Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrB6OhEFfZTLvdCRk6BrwB10ps5pCxtN97rCfEXIfTsb6gv43c1_d4bOQDhIAOYjfUQNQEnVzN5srqAngHIKYjUUOVxSH5TbMCkgOauZP_R6_TREM44-KV9MAlQjdGC9W4M0mREyiC2b5IvGyKxbYKfQy8srWtVGQPWB5cllLSnXlfTYd3Sz3IRVAE-OFPsZHK3zv12A7eTxzYt5PE9TpYJKEOKv0XXgzir8-2GZF9vtBS6Tghmp7MhALG4w"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Demala Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">15 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Delirium, nightmares, and speaking unintelligible languages.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Demala Sanniya" class="wes-qr" data-character="demala-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-15</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=demala-sanniya">View character in AR</a></article>
+<!-- 16. Naga Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-16" style="flex: 0 0 440px;">
+<div>
+<img alt="Naga Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrB3MacemOs9qXjSzxOCfi3fTaYEACtNgefihQVdnzM-_YStGayVAWYgdtVD9hyPVk4Ngk1t7cNqmu4H8prQhYkql2QSiS3-wJryyP2WKxwgC_I1Iej1ZPYkYfp9qkPXuVcYCwccASyBGMI-HACQWxFoaNZhVP9KIOJeE43Ja56UUj1cH5RZ1hGdnY8wkM0nGr5FA8Nne4vwtivU6u0xbMiOuUxoIe77Uq_QE1YrBJoD2lpECAE"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Naga Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">16 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Snakebites, snake-related nightmares, and skin peeling or swelling.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Naga Sanniya" class="wes-qr" data-character="naga-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-16</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=naga-sanniya">View character in AR</a></article>
+<!-- 17. Deva Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-17" style="flex: 0 0 440px;">
+<div>
+<img alt="Deva Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBB2g94f6MKqDkQGBsgktQtpL0ZgPZFFpAPXx8C1PgvwKEPVu7W4cJ2msgDV7eazpRFZ2Se2StXFpZCLHP-tD_L70hkVCR-fbJ33LjgXvLVwB1ID2eEQ9rtukBIMFRQf_pT8D8d308d8xzW1k1uAjoEpiMfJGSJ-cfY6i1RhDynn2iGGsNedJ8LcGoATsIsecjC7bVRBfs8y_Dmqr7MjrWeW9oCeR46WkTZowC_-57vbkrER40"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Daha-Ata Sanniya</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Deva Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">17 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Epidemic and infectious diseases such as typhoid or smallpox.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Deva Sanniya" class="wes-qr" data-character="deva-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-17</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=deva-sanniya">View character in AR</a></article>
+<!-- 18. Maru Sanniya -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sanni-18" style="flex: 0 0 440px;">
+<div>
+<img alt="Maru Sanniya mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDYHqivgnIyRh2_rro_AEIxMR0I21yzYMvUNoDw5pttpOjIQa_gmCRxrUwt0-75aiDARisaPlV3golW5dNpIDkw7HbJATs2MUG8vcfN-0BTjs9KP8l42utzDrTtqL9jldjIks1tBzrPSBuC_xtBA2JMMXjCtKlALZyAmjcPwrmrObyMu5G40zQyVcOVR_ApyWSNhMbUJpbEdxLOze5uGP5Ikd3_V9i9xKed04aBVUJLsHgXsWU"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Murthu / Kapala</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Maru Sanniya</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18 / 18</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Delirium, near-fatal illnesses, and swooning.</p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Maru Sanniya" class="wes-qr" data-character="maru-sanniya"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-SAN-18</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=maru-sanniya">View character in AR</a></article>
+</div>
+</section>
+</main>
+<!-- Shared Footer -->
+<footer class="bg-light-surface border-t border-light-outline-variant py-gutter-xl">
+<div class="max-w-7xl mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">WES · Open-Web AR Mask Exhibition</span>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Publicly accessible Sri Lankan cultural heritage archive. Curated centrally; no visitor registration required.
+          </p>
+</div>
+<div class="flex flex-wrap items-center gap-gutter-lg">
+<a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" href="raksha.html">Raksha</a>
+<a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" href="kolam.html">Kolam</a>
+<a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" href="ata-paliya.html">Ata Paliya</a>
+<a class="font-label text-label-sm text-light-primary" href="sanni-yakuma.html">Sanni Yakuma</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+    (function () {
+      var track = document.getElementById('sanni-track');
+      var prevBtn = document.getElementById('scroll-prev');
+      var nextBtn = document.getElementById('scroll-next');
+      if (track && prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', function () {
+          track.scrollBy({ left: -464, behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', function () {
+          track.scrollBy({ left: 464, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script><script src="gallery.js"></script></body></html>

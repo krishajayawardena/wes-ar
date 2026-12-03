@@ -1,0 +1,289 @@
+{
+  "naga-raksha": {
+    "name": "Naga Raksha",
+    "description": "The most iconic Sri Lankan mask, featuring bulging eyes, a protruding tongue, and a massive crown of hooded cobras (often 3, 5, or 7 heads). It symbolizes protection and the power to ensnare enemies.",
+    "category": "raksha.html",
+    "model": "models/naga-raksha.glb",
+    "anchor": "naga-raksha"
+  },
+  "gurulu-raksha": {
+    "name": "Gurulu Raksha",
+    "description": "Depicts the mythical solar bird (Garuda, vehicle of Lord Vishnu) clutching a serpent in its beak. In dance, it represents the natural enemy of the Naga and symbolizes freedom and victory over evil.",
+    "category": "raksha.html",
+    "model": "models/gurulu-raksha.glb",
+    "anchor": "gurulu-raksha"
+  },
+  "maru-raksha": {
+    "name": "Maru Raksha",
+    "description": "Characterized by extreme ferocity, prominent fangs, and wild cobra-hood framing, representing the destructive force of death in traditional ritual dance.",
+    "category": "raksha.html",
+    "model": "models/maru-raksha.glb",
+    "anchor": "maru-raksha"
+  },
+  "gini-raksha": {
+    "name": "Gini Raksha",
+    "description": "Painted in fiery reds, oranges, and yellows with flame-like crests, symbolizing the purifying power of fire to burn away misfortune and negativity.",
+    "category": "raksha.html",
+    "model": "models/gini-raksha.glb",
+    "anchor": "gini-raksha"
+  },
+  "mayura-raksha": {
+    "name": "Mayura Raksha",
+    "description": "Adorned with vibrant blue and green peacock feathers, representing peace, fertility, and good fortune for the household and community.",
+    "category": "raksha.html",
+    "model": "models/mayura-raksha.glb",
+    "anchor": "mayura-raksha"
+  },
+  "gara-yakka": {
+    "name": "Gara Yakka",
+    "description": "Though technically a benevolent demon rather than a Rakshasa, the Gara mask (with three cobra hoods and a wide, toothy grin) is essential at the end of Tovil, Devol Madu, and Gammaduwa ceremonies to cleanse participants and homes of impurities and evil eye.",
+    "category": "raksha.html",
+    "model": "models/gara-yakka.glb",
+    "anchor": "gara-yakka"
+  },
+  "raja-kolama": {
+    "name": "Raja Kolama",
+    "description": "The sovereign ruler who presides over the Kolam performance, wearing an ornate golden crown and serene countenance to establish royal authority before the folk tales unfold.",
+    "category": "kolam.html",
+    "model": "models/raja-kolama.glb",
+    "anchor": "raja-kolama"
+  },
+  "bisava-kolama": {
+    "name": "Bisava Kolama",
+    "description": "The royal consort whose pregnancy craving (dola-duka) for masked dance is the legendary origin story of the entire Kolam drama tradition in southern Sri Lanka.",
+    "category": "kolam.html",
+    "model": "models/bisava-kolama.glb",
+    "anchor": "bisava-kolama"
+  },
+  "anabera-kolama": {
+    "name": "Anabera Kolama",
+    "description": "The lively royal town crier and drummer who opens the village square performance by announcing the arrival of the King and Queen with rhythmic beats and humor.",
+    "category": "kolam.html",
+    "model": "models/anabera-kolama.glb",
+    "anchor": "anabera-kolama"
+  },
+  "jasaya-kolama": {
+    "name": "Jasaya Kolama",
+    "description": "An elderly village washerman tasked with preparing white ceremonial cloths for the royal visit, known for witty banter and comedic exchanges with his wife Lenchina.",
+    "category": "kolam.html",
+    "model": "models/jasaya-kolama.glb",
+    "anchor": "jasaya-kolama"
+  },
+  "lenchina-kolama": {
+    "name": "Lenchina Kolama",
+    "description": "Jasaya’s sharp-tongued young wife whose flirtatious, satirical dialogue with village officials brings social commentary and laughter to the midnight stage.",
+    "category": "kolam.html",
+    "model": "models/lenchina-kolama.glb",
+    "anchor": "lenchina-kolama"
+  },
+  "mudali-kolama": {
+    "name": "Mudali Kolama",
+    "description": "A pompous colonial-era chief officer wearing a peaked cap and curled mustache, caricaturing local administrative power and bureaucratic self-importance.",
+    "category": "kolam.html",
+    "model": "models/mudali-kolama.glb",
+    "anchor": "mudali-kolama"
+  },
+  "hevaya-kolama": {
+    "name": "Hevaya Kolama",
+    "description": "A battle-scarred soldier mask carved with asymmetrical wounds and fierce eyes, marching in formation to mock military bravado and recount stories from the frontier.",
+    "category": "kolam.html",
+    "model": "models/hevaya-kolama.glb",
+    "anchor": "hevaya-kolama"
+  },
+  "nonchi-akka": {
+    "name": "Nonchi Akka",
+    "description": "A beloved comedic elder character featuring an exaggerated toothy grin and colorful headdress, renowned for lively improvisation with the audience.",
+    "category": "kolam.html",
+    "model": "models/nonchi-akka.glb",
+    "anchor": "nonchi-kolama"
+  },
+  "sinha-kolama": {
+    "name": "Sinha Kolama",
+    "description": "A sculptural lion mask with a golden carved mane and fierce jaws, symbolizing ancestral Sinhala strength and concluding the night-long Kolam cycle.",
+    "category": "kolam.html",
+    "model": "models/sinha-kolama.glb",
+    "anchor": "sinha-kolama"
+  },
+  "pandam-paliya": {
+    "name": "Pandam Paliya",
+    "description": "Wears a fierce lion-like or demonic mask while carrying flaming torches to drive away darkness and evil spirits from the ritual arena.",
+    "category": "ata-paliya.html",
+    "model": "models/pandam-paliya.glb",
+    "anchor": "pandam-paliya"
+  },
+  "salu-paliya": {
+    "name": "Salu Paliya",
+    "description": "Dances with a white cloth (saluwa) belonging to Goddess Pattini to cleanse the patient of sickness and impurity.",
+    "category": "ata-paliya.html",
+    "model": "models/salu-paliya.glb",
+    "anchor": "salu-paliya"
+  },
+  "kendi-paliya": {
+    "name": "Kendi Paliya",
+    "description": "Carries a ceremonial water pitcher (kendiya) to sprinkle blessed water across the ritual space and patient for spiritual purification.",
+    "category": "ata-paliya.html",
+    "model": "models/kendi-paliya.glb",
+    "anchor": "kendi-paliya"
+  },
+  "kalas-paliya": {
+    "name": "Kalas Paliya",
+    "description": "Dances with a decorated clay pot (kalasa) symbolizing prosperity, abundance, and the complete removal of bad omens.",
+    "category": "ata-paliya.html",
+    "model": "models/kalas-paliya.glb",
+    "anchor": "kalas-paliya"
+  },
+  "anguru-dummala-paliya": {
+    "name": "Anguru Dummala Paliya",
+    "description": "Throws dummala (tree resin) onto glowing embers, creating dramatic bursts of fire and fragrant smoke to purify the ritual space.",
+    "category": "ata-paliya.html",
+    "model": "models/anguru-dummala-paliya.glb",
+    "anchor": "anguru-dummala-paliya"
+  },
+  "dalumura-paliya": {
+    "name": "Dalumura Paliya",
+    "description": "Offers fresh betel leaves to respectfully invite benevolent deities and appease wandering spirits during the ceremony.",
+    "category": "ata-paliya.html",
+    "model": "models/dalumura-paliya.glb",
+    "anchor": "dalumura-paliya"
+  },
+  "suvanda-mal-paliya": {
+    "name": "Suvanda Mal Paliya",
+    "description": "Also known as the dance of Minister Suvanda Mal in the Matara tradition, offering fragrant temple flowers to bless and restore the patient.",
+    "category": "ata-paliya.html",
+    "model": "models/suvanda-mal-paliya.glb",
+    "anchor": "suvanda-mal-paliya"
+  },
+  "kalu-kumara-suniyam-yakshaniya": {
+    "name": "Kalu Kumara / Suniyam Yakshaniya",
+    "description": "Depicts specific spirit manifestations—such as Suniyam Yakshaniya appearing in three stages (a beautiful maiden, a pregnant woman, and a mother carrying a child), alongside Kalu Yaka, Vatha Kumara, and Kalu Kumara.",
+    "category": "ata-paliya.html",
+    "model": "models/kalu-kumara-suniyam-yakshaniya.glb",
+    "anchor": "kalu-kumara-paliya"
+  },
+  "bhuta-sanniya": {
+    "name": "Bhuta Sanniya",
+    "description": "Mental derangement, listlessness, and spirit possession.",
+    "category": "sanni-yakuma.html",
+    "model": "models/bhuta-sanniya.glb",
+    "anchor": "sanni-01"
+  },
+  "abhuta-sanniya": {
+    "name": "Abhuta Sanniya",
+    "description": "Non-spirit-related insanity, fainting, and unconsciousness.",
+    "category": "sanni-yakuma.html",
+    "model": "models/abhuta-sanniya.glb",
+    "anchor": "sanni-02"
+  },
+  "amukku-sanniya": {
+    "name": "Amukku Sanniya",
+    "description": "Vomiting, stomach cramps, and body twisting/trembling.",
+    "category": "sanni-yakuma.html",
+    "model": "models/amukku-sanniya.glb",
+    "anchor": "sanni-03"
+  },
+  "vedi-sanniya": {
+    "name": "Vedi Sanniya",
+    "description": "Fever, boils, and ailments linked to hunting and forest spirits.",
+    "category": "sanni-yakuma.html",
+    "model": "models/vedi-sanniya.glb",
+    "anchor": "sanni-04"
+  },
+  "vatha-sanniya": {
+    "name": "Vatha Sanniya",
+    "description": "Paralysis, rheumatism, flatulence, and shaking limbs.",
+    "category": "sanni-yakuma.html",
+    "model": "models/vatha-sanniya.glb",
+    "anchor": "sanni-05"
+  },
+  "pith-sanniya": {
+    "name": "Pith Sanniya",
+    "description": "Biliousness, liver disorders, and high fever.",
+    "category": "sanni-yakuma.html",
+    "model": "models/pith-sanniya.glb",
+    "anchor": "sanni-06"
+  },
+  "slesma-sanniya": {
+    "name": "Slesma Sanniya",
+    "description": "Phlegm, respiratory issues, and epilepsy.",
+    "category": "sanni-yakuma.html",
+    "model": "models/slesma-sanniya.glb",
+    "anchor": "sanni-07"
+  },
+  "kana-sanniya": {
+    "name": "Kana Sanniya",
+    "description": "Blindness and severe eye diseases.",
+    "category": "sanni-yakuma.html",
+    "model": "models/kana-sanniya.glb",
+    "anchor": "sanni-08"
+  },
+  "kora-sanniya": {
+    "name": "Kora Sanniya",
+    "description": "Lameness and paralysis of the legs.",
+    "category": "sanni-yakuma.html",
+    "model": "models/kora-sanniya.glb",
+    "anchor": "sanni-09"
+  },
+  "bihiri-sanniya": {
+    "name": "Bihiri Sanniya",
+    "description": "Deafness and loss of hearing.",
+    "category": "sanni-yakuma.html",
+    "model": "models/bihiri-sanniya.glb",
+    "anchor": "sanni-10"
+  },
+  "golu-sanniya": {
+    "name": "Golu Sanniya",
+    "description": "Dumbness and speech loss.",
+    "category": "sanni-yakuma.html",
+    "model": "models/golu-sanniya.glb",
+    "anchor": "sanni-11"
+  },
+  "gini-jala-sanniya": {
+    "name": "Gini Jala Sanniya",
+    "description": "High burning fevers, malaria, and severe headaches.",
+    "category": "sanni-yakuma.html",
+    "model": "models/gini-jala-sanniya.glb",
+    "anchor": "sanni-12"
+  },
+  "jala-sanniya": {
+    "name": "Jala Sanniya",
+    "description": "Cholera, dysentery, chills, and watery vomiting.",
+    "category": "sanni-yakuma.html",
+    "model": "models/jala-sanniya.glb",
+    "anchor": "sanni-13"
+  },
+  "gulma-sanniya": {
+    "name": "Gulma Sanniya",
+    "description": "Parasitic worms, abdominal swelling, and loss of appetite.",
+    "category": "sanni-yakuma.html",
+    "model": "models/gulma-sanniya.glb",
+    "anchor": "sanni-14"
+  },
+  "demala-sanniya": {
+    "name": "Demala Sanniya",
+    "description": "Delirium, nightmares, and speaking unintelligible languages.",
+    "category": "sanni-yakuma.html",
+    "model": "models/demala-sanniya.glb",
+    "anchor": "sanni-15"
+  },
+  "naga-sanniya": {
+    "name": "Naga Sanniya",
+    "description": "Snakebites, snake-related nightmares, and skin peeling or swelling.",
+    "category": "sanni-yakuma.html",
+    "model": "models/naga-sanniya.glb",
+    "anchor": "sanni-16"
+  },
+  "deva-sanniya": {
+    "name": "Deva Sanniya",
+    "description": "Epidemic and infectious diseases such as typhoid or smallpox.",
+    "category": "sanni-yakuma.html",
+    "model": "models/deva-sanniya.glb",
+    "anchor": "sanni-17"
+  },
+  "maru-sanniya": {
+    "name": "Maru Sanniya",
+    "description": "Delirium, near-fatal illnesses, and swooning.",
+    "category": "sanni-yakuma.html",
+    "model": "models/maru-sanniya.glb",
+    "anchor": "sanni-18"
+  }
+}

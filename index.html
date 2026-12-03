@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WES — Sri Lankan AR Mask Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#7D1017',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E2A2B',
+        'light-on-primary-container': '#FFB9B4',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD8A42',
+        'light-on-secondary-container': '#682C00',
+        'light-tertiary': '#00464C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F67',
+        'light-on-tertiary-container': '#8FD6DF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E0D8D5',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EEE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-surface-variant': '#FCDBD8',
+        'light-on-surface-variant': '#58413F',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBC',
+        'light-inverse-surface': '#33302D',
+        'light-inverse-on-surface': '#F7EFEB',
+        'light-inverse-primary': '#FFB3AE',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB3AE',
+        'dark-on-primary': '#68000C',
+        'dark-primary-container': '#9E2A2B',
+        'dark-on-primary-container': '#FFB9B4',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#8BD2DB',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#005F67',
+        'dark-on-tertiary-container': '#8FD6DF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161311',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-dim': '#161311',
+        'dark-surface-bright': '#3C3836',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#E9E1DD',
+        'dark-surface-variant': '#58413F',
+        'dark-on-surface-variant': '#DFBFBC',
+        'dark-outline': '#A78A88',
+        'dark-outline-variant': '#58413F',
+        'dark-inverse-surface': '#E9E1DD',
+        'dark-inverse-on-surface': '#33302D',
+        'dark-inverse-primary': '#AB3333',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Faustina"', 'sans-serif'],
+        'headline': ['"Faustina"', 'sans-serif'],
+        'title': ['"Faustina"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Faustina:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<style>.wes-ar-link{display:block;margin:12px 24px 24px;padding:12px;text-align:center;background:#7D1017;color:white;border-radius:8px;font-weight:600}.wes-qr{width:100px!important;height:100px!important}article[id]{max-width:calc(100vw - 40px)}</style></head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Shared Header -->
+<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+<div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+<a class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded" href="index.html">
+<div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-title-lg">masks</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">WES</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">AR Heritage Archive</span>
+</div>
+</a>
+<nav aria-label="Primary categories" class="hidden md:flex items-center gap-gutter-lg">
+<a aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-gutter-xs" href="index.html">
+<span data-design-text-token="label-lg">Home</span>
+</a>
+<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="raksha.html">
+<span data-design-text-token="label-lg">Raksha</span>
+</a>
+<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="kolam.html">
+<span data-design-text-token="label-lg">Kolam</span>
+</a>
+<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="ata-paliya.html">
+<span data-design-text-token="label-lg">Ata Paliya</span>
+</a>
+<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="sanni-yakuma.html">
+<span data-design-text-token="label-lg">Sanni Yakuma</span>
+</a>
+</nav>
+<div class="flex items-center gap-gutter-sm">
+<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-label-lg text-light-tertiary">public</span>
+<span data-design-text-token="label-sm">Open Web · No Login</span>
+</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-page-margin py-section border-b border-light-outline-variant">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+<div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+<div class="flex flex-wrap items-center gap-gutter-sm">
+<!-- COMPONENT: chip-with-icon -->
+<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon">
+<span aria-hidden="true" class="material-symbols-outlined text-label-lg">view_in_ar</span>
+<span data-design-text-token="label-sm">Interactive 3D &amp; AR Exhibition</span>
+</span>
+</div>
+<h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg">
+              Traditional Sri Lankan Masks in Augmented Reality
+            </h1>
+<p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg">
+              WES is an open-web cultural archive showcasing Sri Lanka’s sacred mask traditions in Augmented Reality. Explore four classical lineages without any registration, read each character’s ritual story, and scan any rectangular QR box to bring the mask into your physical space.
+            </p>
+<div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+<!-- COMPONENT: button-with-icon -->
+<a class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="raksha.html">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">view_in_ar</span>
+<span data-design-text-token="label-lg">Explore Raksha</span>
+</a>
+<!-- COMPONENT: button-secondary -->
+<a class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" href="#trending-ar">
+<span data-design-text-token="label-lg">View Trending AR</span>
+</a>
+</div>
+</div>
+<div class="lg:col-span-5">
+<article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+<img alt="Naga Raksha traditional Sri Lankan cobra demon mask" class="w-full h-72 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrClQ5DFhEf3n-1pFzi6sq4p3_w1iHvk-9T-PCZacIP4YsDIhpYzC5PKKMwRncmI6RmHXm_elAQTvGidGjRqVqrsN0q6H8wriZEpRw5r7ce5xGayDat3dzcd7PWITr90AbNaeqtDyb1lOwuMd6hMGmVtF3Ws3T6fa3kwopaXVW5BMaCc19D6prAunBCgzCSUnXuoDqz6Ku5G9Zeyvmiq9fpONoFa9gAspklY1nrBUIVzQyGEJJ2_X6fxOkkH"/>
+<div class="p-gutter-lg flex items-center justify-between gap-gutter-md bg-light-surface-container-low border-t border-light-outline-variant">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Featured AR Exhibit</span>
+<h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Naga Raksha</h2>
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-RAK-01</span>
+</div>
+<div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex items-center gap-gutter-sm shrink-0">
+<svg aria-label="QR Code for Naga Raksha AR" class="w-14 h-14 text-light-on-surface" fill="none" viewbox="0 0 36 36">
+<rect height="10" stroke="currentColor" stroke-width="2" width="10" x="2" y="2"></rect>
+<rect fill="currentColor" height="4" width="4" x="5" y="5"></rect>
+<rect height="10" stroke="currentColor" stroke-width="2" width="10" x="24" y="2"></rect>
+<rect fill="currentColor" height="4" width="4" x="27" y="5"></rect>
+<rect height="10" stroke="currentColor" stroke-width="2" width="10" x="2" y="24"></rect>
+<rect fill="currentColor" height="4" width="4" x="5" y="27"></rect>
+<rect fill="currentColor" height="3" width="3" x="15" y="4"></rect>
+<rect fill="currentColor" height="3" width="3" x="19" y="8"></rect>
+<rect fill="currentColor" height="6" width="6" x="15" y="15"></rect>
+<rect fill="currentColor" height="4" width="4" x="4" y="16"></rect>
+<rect fill="currentColor" height="4" width="4" x="26" y="16"></rect>
+<rect fill="currentColor" height="4" width="4" x="16" y="26"></rect>
+<rect fill="currentColor" height="4" width="4" x="24" y="24"></rect>
+<rect fill="currentColor" height="4" width="4" x="30" y="30"></rect>
+</svg>
+<div class="flex flex-col">
+<span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Scan AR</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">3D Ready</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Four Main Categories -->
+<section class="max-w-7xl mx-auto px-page-margin py-section" id="categories">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+<div class="flex flex-col gap-gutter-xs">
+<h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Four Main Categories</h2>
+<p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Select a tradition to open its horizontal sub-category gallery with full character lore and scannable AR QR boxes.
+            </p>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">72+ Ritual Characters</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+<!-- Category 1: Raksha -->
+<!-- COMPONENT: card-interactive -->
+<a class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="raksha.html" id="raksha">
+<img alt="Raksha demon masks" class="w-full h-48 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrClQ5DFhEf3n-1pFzi6sq4p3_w1iHvk-9T-PCZacIP4YsDIhpYzC5PKKMwRncmI6RmHXm_elAQTvGidGjRqVqrsN0q6H8wriZEpRw5r7ce5xGayDat3dzcd7PWITr90AbNaeqtDyb1lOwuMd6hMGmVtF3Ws3T6fa3kwopaXVW5BMaCc19D6prAunBCgzCSUnXuoDqz6Ku5G9Zeyvmiq9fpONoFa9gAspklY1nrBUIVzQyGEJJ2_X6fxOkkH"/>
+<div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">6 Main of 24</span>
+<header class="flex items-center justify-between gap-gutter-sm">
+<h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Raksha</h3>
+<span aria-hidden="true" class="material-symbols-outlined text-light-primary text-title-lg">arrow_forward</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Mythical serpent, bird, fire, and guardian masks including Naga, Gurulu, Maru, Gini, Mayura, and Gara Yakka.
+                </p>
+</div>
+<span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Open Horizontal Gallery</span>
+</div>
+</a>
+<!-- Category 2: Kolam -->
+<a class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="kolam.html" id="kolam">
+<img alt="Kolam folk drama masks" class="w-full h-48 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDYSCIjcawKgQWPM9sCjoLqd1CDpskOkVjm9vras0d-PHjtnlQ3swgfCPrmQ3MKgUUPe42bP5Mx3jsanhZt376A2yOG2iolg5gB3GFvzmozreQUULOdDDAjxB11y4Ms9lnI0ZC9KsGwOKtiN4LaJBXvG9OQTZa6oFrJsX9nmrwWJPGT8APfS_wnwGXo15_PSm7DlpRYKypV6WGlffdo_zurZD6uwp4yPqmStHMWkJ3PzWQ5"/>
+<div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">~40 Characters</span>
+<header class="flex items-center justify-between gap-gutter-sm">
+<h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Kolam</h3>
+<span aria-hidden="true" class="material-symbols-outlined text-light-primary text-title-lg">arrow_forward</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Southern Sri Lankan folk dance-drama characters depicting kings, queens, soldiers, villagers, and satirical spirits.
+                </p>
+</div>
+<span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Open Horizontal Gallery</span>
+</div>
+</a>
+<!-- Category 3: Ata Paliya -->
+<a class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="ata-paliya.html" id="ata-paliya">
+<img alt="Ata Paliya apparition masks" class="w-full h-48 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrATbXN6bvqm07LaHTea7Sw2NTqkqjw-jzvelSGXNYYbx4D1iRnZnK9XijrZBxxoKQqOr6REjMa-Xk9gtgIZGBCtArLBUpoZJHrYz_nipePgn0hw110B8Qt_WcnWb5ppacf6t-KzBhpI-irJEgVLaW38e_JbOV8gjOpQ0hTd4JG_-APMCVM43-y4NUn6xA4R_UUTizce7ehE3qsw9-bds8fco45jv5sXtbWrrD2v5fVC9Xq_kPMTPcF3iA"/>
+<div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">8 Apparitions</span>
+<header class="flex items-center justify-between gap-gutter-sm">
+<h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Ata Paliya</h3>
+<span aria-hidden="true" class="material-symbols-outlined text-light-primary text-title-lg">arrow_forward</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Eight purifying ritual apparitions—from Pandam and Salu Paliya to Kendi, Kalas, Dummala, and Kalu Kumara.
+                </p>
+</div>
+<span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Open Horizontal Gallery</span>
+</div>
+</a>
+<!-- Category 4: Sanni Yakuma -->
+<a class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="sanni-yakuma.html" id="sanni-yakuma">
+<img alt="Sanni Yakuma healing ritual masks" class="w-full h-48 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrB6OhEFfZTLvdCRk6BrwB10ps5pCxtN97rCfEXIfTsb6gv43c1_d4bOQDhIAOYjfUQNQEnVzN5srqAngHIKYjUUOVxSH5TbMCkgOauZP_R6_TREM44-KV9MAlQjdGC9W4M0mREyiC2b5IvGyKxbYKfQy8srWtVGQPWB5cllLSnXlfTYd3Sz3IRVAE-OFPsZHK3zv12A7eTxzYt5PE9TpYJKEOKv0XXgzir8-2GZF9vtBS6Tghmp7MhALG4w"/>
+<div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">18 Sub-categories</span>
+<header class="flex items-center justify-between gap-gutter-sm">
+<h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sanni Yakuma</h3>
+<span aria-hidden="true" class="material-symbols-outlined text-light-primary text-title-lg">arrow_forward</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Eighteen traditional healing ritual masks addressing fevers, paralysis, speech loss, and spirit-linked afflictions.
+                </p>
+</div>
+<span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Open Horizontal Gallery</span>
+</div>
+</a>
+</div>
+</section>
+<!-- Most Trending AR Characters -->
+<section class="bg-light-surface-container-low border-t border-light-outline-variant py-section" id="trending-ar">
+<div class="max-w-7xl mx-auto px-page-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+<div class="flex flex-col gap-gutter-xs">
+<h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Most Trending AR Characters</h2>
+<p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-balance" data-design-text-token="body-md">
+                The most frequently launched Augmented Reality masks chosen by visitors over time.
+              </p>
+</div>
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">All-Time Visitor Picks</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+<!-- Trending 1 -->
+<!-- COMPONENT: card-action -->
+<article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+<div>
+<img alt="Naga Raksha AR mask" class="w-full h-44 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrClQ5DFhEf3n-1pFzi6sq4p3_w1iHvk-9T-PCZacIP4YsDIhpYzC5PKKMwRncmI6RmHXm_elAQTvGidGjRqVqrsN0q6H8wriZEpRw5r7ce5xGayDat3dzcd7PWITr90AbNaeqtDyb1lOwuMd6hMGmVtF3Ws3T6fa3kwopaXVW5BMaCc19D6prAunBCgzCSUnXuoDqz6Ku5G9Zeyvmiq9fpONoFa9gAspklY1nrBUIVzQyGEJJ2_X6fxOkkH"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-sm">
+<header class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Raksha · #1 Trending</span>
+<h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Naga Raksha</h3>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Crowned with hooded cobras symbolizing protection and the power to ensnare enemies.
+                  </p>
+</div>
+</div>
+<footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between bg-light-surface-container-low">
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">28,410 AR</span>
+<a class="inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-lg hover:underline" href="raksha.html#naga-raksha">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">qr_code_2</span>
+<span data-design-text-token="label-lg">Open QR</span>
+</a>
+</footer>
+</article>
+<!-- Trending 2 -->
+<article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+<div>
+<img alt="Gara Yakka AR mask" class="w-full h-44 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDjn3Z77nB0aZIpTDmHj3GXPhprmaw7Aonz-8LUBqCK4iOwx7NQItY9_D-IkECeXRUu-CULSc9q8NLrHw4jbdGZABjT_rZUWLgB4ngzf1ZbBghSaWRhxjak0CatN1hFY0MG6D4JXEPjduSCbWQhCxglN3zZk4w77OY6yxNEuf_1nZi0XouN4pjnlWwWdpITTagr0HmYDpQJw9bYn5x9t0OMiPoVL7QQLIG5aIRmXhdWUKgQtO8yi25FG1o"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-sm">
+<header class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Raksha · #2 Trending</span>
+<h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Gara Yakka</h3>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Benevolent Pahatharata purifier performed at the close of Tovil to remove lingering evil eye.
+                  </p>
+</div>
+</div>
+<footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between bg-light-surface-container-low">
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19,850 AR</span>
+<a class="inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-lg hover:underline" href="raksha.html#gara-yakka">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">qr_code_2</span>
+<span data-design-text-token="label-lg">Open QR</span>
+</a>
+</footer>
+</article>
+<!-- Trending 3 -->
+<article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+<div>
+<img alt="Gini Raksha AR mask" class="w-full h-44 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD29Xszfy-KF_ergou88kP0SSXeD6PPZLiAU4tAW-CT3QiAl8PPTf_sK4QWdbZSq7C4y0JWGXkUl6g0iToKsro7lBimm0ELjnnaHB8Jbil5_kc_qTWX16XqGEascSGq0Y8-J1DZ8JEoodrjlTsZKbCo8wbH6EyDk5MDmyoQB4daRpqn9gwKyH_N2ONw5cR61MUsmNulygbMBq1Y1YyT6tTa8z70XOhFM4sNbMyrjn5698Grzie7RM4OgIU"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-sm">
+<header class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Raksha · #3 Trending</span>
+<h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Gini Raksha</h3>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Fire Demon painted in fiery reds and yellows with flame-like crests to burn away misfortune.
+                  </p>
+</div>
+</div>
+<footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between bg-light-surface-container-low">
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">15,420 AR</span>
+<a class="inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-lg hover:underline" href="raksha.html#gini-raksha">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">qr_code_2</span>
+<span data-design-text-token="label-lg">Open QR</span>
+</a>
+</footer>
+</article>
+<!-- Trending 4 -->
+<article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+<div>
+<img alt="Pandam Paliya AR mask" class="w-full h-44 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrATbXN6bvqm07LaHTea7Sw2NTqkqjw-jzvelSGXNYYbx4D1iRnZnK9XijrZBxxoKQqOr6REjMa-Xk9gtgIZGBCtArLBUpoZJHrYz_nipePgn0hw110B8Qt_WcnWb5ppacf6t-KzBhpI-irJEgVLaW38e_JbOV8gjOpQ0hTd4JG_-APMCVM43-y4NUn6xA4R_UUTizce7ehE3qsw9-bds8fco45jv5sXtbWrrD2v5fVC9Xq_kPMTPcF3iA"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-sm">
+<header class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Ata Paliya · #4 Trending</span>
+<h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Pandam Paliya</h3>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Torch Apparition wearing a fierce lion-like mask while carrying flaming torches to drive away darkness.
+                  </p>
+</div>
+</div>
+<footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between bg-light-surface-container-low">
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">14,320 AR</span>
+<a class="inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-lg hover:underline" href="ata-paliya.html">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">qr_code_2</span>
+<span data-design-text-token="label-lg">Open QR</span>
+</a>
+</footer>
+</article>
+</div>
+</div>
+</section>
+</main>
+<!-- Shared Footer -->
+<footer class="bg-light-surface border-t border-light-outline-variant py-gutter-xl">
+<div class="max-w-7xl mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">WES · Open-Web AR Mask Exhibition</span>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Publicly accessible Sri Lankan cultural heritage archive. Curated centrally; no visitor registration required.
+          </p>
+</div>
+<div class="flex flex-wrap items-center gap-gutter-lg">
+<a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" href="raksha.html">Raksha</a>
+<a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" href="kolam.html">Kolam</a>
+<a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" href="ata-paliya.html">Ata Paliya</a>
+<a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" href="sanni-yakuma.html">Sanni Yakuma</a>
+</div>
+</div>
+</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script><script src="gallery.js"></script></body></html>

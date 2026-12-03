@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kolam — WES AR Mask Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#7D1017',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E2A2B',
+        'light-on-primary-container': '#FFB9B4',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD8A42',
+        'light-on-secondary-container': '#682C00',
+        'light-tertiary': '#00464C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F67',
+        'light-on-tertiary-container': '#8FD6DF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E0D8D5',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EEE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-surface-variant': '#FCDBD8',
+        'light-on-surface-variant': '#58413F',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBC',
+        'light-inverse-surface': '#33302D',
+        'light-inverse-on-surface': '#F7EFEB',
+        'light-inverse-primary': '#FFB3AE',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB3AE',
+        'dark-on-primary': '#68000C',
+        'dark-primary-container': '#9E2A2B',
+        'dark-on-primary-container': '#FFB9B4',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#8BD2DB',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#005F67',
+        'dark-on-tertiary-container': '#8FD6DF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161311',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-dim': '#161311',
+        'dark-surface-bright': '#3C3836',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#E9E1DD',
+        'dark-surface-variant': '#58413F',
+        'dark-on-surface-variant': '#DFBFBC',
+        'dark-outline': '#A78A88',
+        'dark-outline-variant': '#58413F',
+        'dark-inverse-surface': '#E9E1DD',
+        'dark-inverse-on-surface': '#33302D',
+        'dark-inverse-primary': '#AB3333',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Faustina"', 'sans-serif'],
+        'headline': ['"Faustina"', 'sans-serif'],
+        'title': ['"Faustina"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Faustina:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .horizontal-gallery::-webkit-scrollbar { height: 8px; }
+    .horizontal-gallery::-webkit-scrollbar-track { background: #F4ECE8; border-radius: 9999px; }
+    .horizontal-gallery::-webkit-scrollbar-thumb { background: #8B716F; border-radius: 9999px; }
+  </style>
+<style>.wes-ar-link{display:block;margin:12px 24px 24px;padding:12px;text-align:center;background:#7D1017;color:white;border-radius:8px;font-weight:600}.wes-qr{width:100px!important;height:100px!important}article[id]{max-width:calc(100vw - 40px)}</style></head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Shared Header (Shell Parity with Home & Raksha) -->
+<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+<div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+<a class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded" href="index.html">
+<div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-title-lg">masks</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">WES</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">AR Heritage Archive</span>
+</div>
+</a>
+<nav aria-label="Primary categories" class="hidden md:flex items-center gap-gutter-lg">
+<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="index.html">
+<span data-design-text-token="label-lg">Home</span>
+</a>
+<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="raksha.html">
+<span data-design-text-token="label-lg">Raksha</span>
+</a>
+<a aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-gutter-xs" href="kolam.html">
+<span data-design-text-token="label-lg">Kolam</span>
+</a>
+<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="ata-paliya.html">
+<span data-design-text-token="label-lg">Ata Paliya</span>
+</a>
+<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="sanni-yakuma.html">
+<span data-design-text-token="label-lg">Sanni Yakuma</span>
+</a>
+</nav>
+<div class="flex items-center gap-gutter-sm">
+<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-label-lg text-light-tertiary">public</span>
+<span data-design-text-token="label-sm">Open Web · No Login</span>
+</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1">
+<!-- Category Header & Controls -->
+<section class="max-w-7xl mx-auto px-page-margin pt-gutter-xl pb-gutter-lg">
+<div class="flex flex-col gap-gutter-md">
+<nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+<a class="hover:text-light-primary" href="index.html">Home</a>
+<span aria-hidden="true">/</span>
+<span class="text-light-on-surface">Kolam</span>
+</nav>
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm">
+<h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface" data-design-text-token="display-lg">Kolam</h1>
+<span class="font-mono text-mono-sm px-gutter-md py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant" data-design-text-token="mono-sm">~40 Characters</span>
+</div>
+<p class="font-body text-body-lg text-light-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+                Southern Sri Lankan masked folk dance-drama blending royal pageantry, village satire, and mythical beasts. Scroll horizontally to inspect key characters and scan any rectangular QR box for AR.
+              </p>
+</div>
+<!-- Horizontal Scroll Arrow Controls -->
+<div class="flex items-center gap-gutter-sm shrink-0">
+<!-- COMPONENT: button-icon -->
+<button aria-label="Scroll previous character" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" id="scroll-prev" type="button">
+<span class="material-symbols-outlined text-title-md">arrow_back</span>
+</button>
+<button aria-label="Scroll next character" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" id="scroll-next" type="button">
+<span class="material-symbols-outlined text-title-md">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Quick-Jump Sub-Category Chips -->
+<div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+<!-- COMPONENT: chip-action -->
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#raja-kolama">
+<span data-design-text-token="label-sm">01 · Raja</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#bisava-kolama">
+<span data-design-text-token="label-sm">02 · Bisava</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#anabera-kolama">
+<span data-design-text-token="label-sm">03 · Anabera</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#jasaya-kolama">
+<span data-design-text-token="label-sm">04 · Jasaya</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#lenchina-kolama">
+<span data-design-text-token="label-sm">05 · Lenchina</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#mudali-kolama">
+<span data-design-text-token="label-sm">06 · Mudali</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#hevaya-kolama">
+<span data-design-text-token="label-sm">07 · Hevaya</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#nonchi-kolama">
+<span data-design-text-token="label-sm">08 · Nonchi Akka</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="#sinha-kolama">
+<span data-design-text-token="label-sm">09 · Sinha</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Horizontal Scroll Sub-Category Gallery -->
+<section aria-label="Kolam characters horizontal gallery" class="max-w-7xl mx-auto px-page-margin pb-section">
+<div class="horizontal-gallery flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-gutter-lg pb-gutter-lg" id="kolam-track">
+<!-- 1. Raja Kolama -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="raja-kolama" style="flex: 0 0 440px;">
+<div>
+<img alt="Raja Kolam King mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCu_h8ReRrMFik8rcIHf8fskVFjC9rpv-K4EWulwQvDA9RGs-8Xo6a5pxBwy8KNawwXP0CIVIPW5DKjB-_m3O-sIcnn2htkkT7Hmue4bUNbMUivwOzjnYp-6lEy4pHoyrjHBcOWTx2Wk29LmyRspy4WNOSmEzVECVKBTmOALThkykvnB_2G0jwtLlNXdVwMQoHgZ_xPSy8onT0yMJA9z1j1MLa4mBVHJHpOksgDrSLKSXD_PpQ"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Royal Court · King</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Raja Kolama</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">01 / 40</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  The sovereign ruler who presides over the Kolam performance, wearing an ornate golden crown and serene countenance to establish royal authority before the folk tales unfold.
+                </p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Raja Kolama" class="wes-qr" data-character="raja-kolama"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-KOL-01</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=raja-kolama">View character in AR</a></article>
+<!-- 2. Bisava Kolama -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="bisava-kolama" style="flex: 0 0 440px;">
+<div>
+<img alt="Bisava Kolam Queen mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDYSCIjcawKgQWPM9sCjoLqd1CDpskOkVjm9vras0d-PHjtnlQ3swgfCPrmQ3MKgUUPe42bP5Mx3jsanhZt376A2yOG2iolg5gB3GFvzmozreQUULOdDDAjxB11y4Ms9lnI0ZC9KsGwOKtiN4LaJBXvG9OQTZa6oFrJsX9nmrwWJPGT8APfS_wnwGXo15_PSm7DlpRYKypV6WGlffdo_zurZD6uwp4yPqmStHMWkJ3PzWQ5"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Royal Court · Queen</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Bisava Kolama</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">02 / 40</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  The royal consort whose pregnancy craving (dola-duka) for masked dance is the legendary origin story of the entire Kolam drama tradition in southern Sri Lanka.
+                </p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Bisava Kolama" class="wes-qr" data-character="bisava-kolama"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-KOL-02</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=bisava-kolama">View character in AR</a></article>
+<!-- 3. Anabera Kolama -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="anabera-kolama" style="flex: 0 0 440px;">
+<div>
+<img alt="Anabera Kolam Royal Drummer mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAUdn9SsaXRoprA_km4-waukBFFh4dMohHezTeSCot8UXxnYEfb2CtKk2O4bDpon9BwxfMzHtYYTNOPB0hVrRNCeo4-Yi7fmJc9Eso6cRdJNea0BcOgWuSdmEQjbwqHmy7fTpvR6Bmm2nmLYcxNYDZXJtVGz6p1DpvSmv6S09SuMGcABju71Q61KRP0oirUZeeLAy4gHKHxzuhlaqi_2WSEflM2S5I89_LPct_T4tN1rU9RfVjDdN4"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Herald · Royal Drummer</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Anabera Kolama</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">03 / 40</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  The lively royal town crier and drummer who opens the village square performance by announcing the arrival of the King and Queen with rhythmic beats and humor.
+                </p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Anabera Kolama" class="wes-qr" data-character="anabera-kolama"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-KOL-03</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=anabera-kolama">View character in AR</a></article>
+<!-- 4. Jasaya Kolama -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="jasaya-kolama" style="flex: 0 0 440px;">
+<div>
+<img alt="Jasaya Kolam Washerman mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrB9p6sjq-tBBPJ5a5CoX9u0bKbvVWadW6pmFRMooGmvfa5ku6TENPUIhA9aFGU_rCDfQ9b74-a5g3wO4Ytg9-ERGdN1aEHoEzl8fFhbVhgrHUt_rxgxyPW_l1SeJS7NeaZ0k_c1mH__j026_C4V2ChsB_TVxlK2HJ4jzWi3PpWYv2O_QeRqfwlwPitMVjXyEVStQA8cz15zK2SjKJSZjshUp0Z0BzQHuzX1yqWKIsTdg9rrG2z9NQ"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Village Satire · Washerman</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Jasaya Kolama</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">04 / 40</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  An elderly village washerman tasked with preparing white ceremonial cloths for the royal visit, known for witty banter and comedic exchanges with his wife Lenchina.
+                </p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Jasaya Kolama" class="wes-qr" data-character="jasaya-kolama"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-KOL-04</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=jasaya-kolama">View character in AR</a></article>
+<!-- 5. Lenchina Kolama -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="lenchina-kolama" style="flex: 0 0 440px;">
+<div>
+<img alt="Lenchina Kolam Village Woman mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCtLI0apqKIoTmWyBZMUQBxdsddlUYQ_cW8OBb_x99dw4c1X_RKu-GEUTHHq4YCpMWVPCFdjZw7__mdXpFsAJzg0ULFp3pRzeESYPBeZkiXsNtlVvNuamr561nTkHKyDD5z2-aXqvVLBpEVmtfZWGsuoqXAPImmPhh24B84I2_zW_GO-cNsoMZMW4p--oJWYPueyn71wY7BTvYNw4V8LAGEzgmdAHVFPQXhjvqSjXkMr2VxkDwUfTWWcQ"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Village Satire · Spouse</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Lenchina Kolama</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">05 / 40</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Jasaya’s sharp-tongued young wife whose flirtatious, satirical dialogue with village officials brings social commentary and laughter to the midnight stage.
+                </p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Lenchina Kolama" class="wes-qr" data-character="lenchina-kolama"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-KOL-05</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=lenchina-kolama">View character in AR</a></article>
+<!-- 6. Mudali Kolama -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="mudali-kolama" style="flex: 0 0 440px;">
+<div>
+<img alt="Mudali Kolam Chief Officer mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBWYr9iPhZGVtEAaYGWLhfpEe2OTmxdQJT5E7ZLfk79LKC_Tw0oFcB48GzY7r8Spna2dhP62a_rYxVEhDUkyZwDrTa2jJ3aegnKxbBLyP7K-cas1hlpWkHp800sKFpSaPsDWdTyq-8a_xEcRv8XeUFKq35dctUGCGS_Q3aDwyRsRn_GfwWtoUAX-2dFP9TUFJ25zL9VhtviJrSJTf8QM709N3BQGWBMILruYJewQg5GMFGqB_jH"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Officials · Chief Officer</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Mudali Kolama</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">06 / 40</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  A pompous colonial-era chief officer wearing a peaked cap and curled mustache, caricaturing local administrative power and bureaucratic self-importance.
+                </p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Mudali Kolama" class="wes-qr" data-character="mudali-kolama"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-KOL-06</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=mudali-kolama">View character in AR</a></article>
+<!-- 7. Hevaya Kolama -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="hevaya-kolama" style="flex: 0 0 440px;">
+<div>
+<img alt="Hevaya Kolam Wounded Soldier mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrC3wFcQBo_sW1wK5KFEcM1ljQUTEPVZU1YsKCqvCXuT4gnMSOCemGqxa4qU443QIqCTtjZOdsrmubZetZhW0-qBG2l4BPmuY4FxuKr2NiyQDKrPk0DQyaht9gI306EohBBdpp-O-cHHbcqJcQ7igjdYHYhxDntYpX9Kc2Bd1XRd9bgf8aSfSGPLhINOwsrSJdpXaBVtGAQOcTbfWPKpeyK8LcyJ4DgYOwxmG1OPiNMjSTWNrmvJCQ"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Soldiers · Battle Guard</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Hevaya Kolama</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">07 / 40</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  A battle-scarred soldier mask carved with asymmetrical wounds and fierce eyes, marching in formation to mock military bravado and recount stories from the frontier.
+                </p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Hevaya Kolama" class="wes-qr" data-character="hevaya-kolama"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-KOL-07</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=hevaya-kolama">View character in AR</a></article>
+<!-- 8. Nonchi Akka -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="nonchi-kolama" style="flex: 0 0 440px;">
+<div>
+<img alt="Nonchi Akka Kolam mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrC5iJM43LMepg4BREK7SuYnkDVjC7XtJmXa99HQSOaGK40rrsUI0tDm6UMAm4fgdlJaRdy0_ENmRFliauzRonNzab6Ottb-TwnvJAIQlOvRco3m8UXHhDS3GfnNz7mm40mzCAXJuxsJAG51Gm5iMgP2ShnKwGaiIrZoXq6vwNyesF5WP4ZaSfr_aRuna5gJwDYwZUVwxxdW29IbNkjLc1TscYiDe37BViQg3N2IxqEvg4nttBo50w"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Village Satire · Comical Elder</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Nonchi Akka</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">08 / 40</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  A beloved comedic elder character featuring an exaggerated toothy grin and colorful headdress, renowned for lively improvisation with the audience.
+                </p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Nonchi Akka" class="wes-qr" data-character="nonchi-akka"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-KOL-08</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=nonchi-akka">View character in AR</a></article>
+<!-- 9. Sinha Kolama -->
+<article class="snap-start rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" id="sinha-kolama" style="flex: 0 0 440px;">
+<div>
+<img alt="Sinha Kolam Mythical Lion mask" class="w-full h-60 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCyOmS-AX7ro-luxo8lLESa9Iv-C1O7pyeFIHaWRUbem2WKdGtyD0in69jS3zFVixkQ-RHhHgzLJ1EmAzh47-DYdqMBwwGd1gkVxUwmqNyq1IiXk-0QoWVqJrwIQra-Xoph0W252y0AQWaddsWZxOzBAOQjUknJAWBKnXOGfDzBHtsOb_FB52hiJLmAVhGgV62Tg7T3GGwQRTuJhBxvHTL-3s0X_glQfYHJmITzbiymt3wuanAb"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<header class="flex items-start justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Mythical Beast · Lion</span>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Sinha Kolama</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">09 / 40</span>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  A sculptural lion mask with a golden carved mane and fierce jaws, symbolizing ancestral Sinhala strength and concluding the night-long Kolam cycle.
+                </p>
+</div>
+</div>
+<div class="px-gutter-lg pb-gutter-lg">
+<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shrink-0">
+<canvas aria-label="QR code for Sinha Kolama" class="wes-qr" data-character="sinha-kolama"></canvas>
+</div>
+<div class="flex-1 flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">WES-AR-KOL-09</span>
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Scan for 3D AR</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan to open the 3D character experience</span>
+</div>
+</div>
+</div>
+<a class="wes-ar-link" href="character.html?id=sinha-kolama">View character in AR</a></article>
+</div>
+</section>
+</main>
+<!-- Shared Footer -->
+<footer class="bg-light-surface border-t border-light-outline-variant py-gutter-xl">
+<div class="max-w-7xl mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">WES · Open-Web AR Mask Exhibition</span>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Publicly accessible Sri Lankan cultural heritage archive. Curated centrally; no visitor registration required.
+          </p>
+</div>
+<div class="flex flex-wrap items-center gap-gutter-lg">
+<a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" href="raksha.html">Raksha</a>
+<a class="font-label text-label-sm text-light-primary" href="kolam.html">Kolam</a>
+<a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" href="ata-paliya.html">Ata Paliya</a>
+<a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" href="sanni-yakuma.html">Sanni Yakuma</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+    (function () {
+      var track = document.getElementById('kolam-track');
+      var prevBtn = document.getElementById('scroll-prev');
+      var nextBtn = document.getElementById('scroll-next');
+      if (track && prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', function () {
+          track.scrollBy({ left: -464, behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', function () {
+          track.scrollBy({ left: 464, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script><script src="gallery.js"></script></body></html>
