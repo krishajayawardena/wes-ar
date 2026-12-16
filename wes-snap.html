@@ -968,7 +968,9 @@
 
             // Scale mask relative to face width
 
-            const targetWidth = faceWidth * 1.35;
+            const MASK_SIZE_MULTIPLIER = 2.0;
+
+            const targetWidth = faceWidth * MASK_SIZE_MULTIPLIER;
 
             mask.scale.setScalar(targetWidth);
 
@@ -1130,32 +1132,24 @@
                 if (!renderer) {
 
                     setupThreeJS();
-
                 }
-
 
                 if (!faceLandmarker) {
 
                     await setupFaceLandmarker();
-
                 }
-
 
                 if (!maskTemplate) {
 
                     await loadMask(currentMask);
-
                 }
-
 
                 if (!maskTemplate) {
 
                     throw new Error(
                         'Mask model could not be loaded.'
                     );
-
                 }
-
 
                 placeholder.style.display = 'none';
 
