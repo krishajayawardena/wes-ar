@@ -991,7 +991,13 @@
                 eyeX
             );
 
-            //mask.rotation.z = roll;
+            mask.rotation.z = roll;
+
+            mask.rotation.y = THREE.MathUtils.clamp(
+                -noseOffset * 1.3,
+                -0.7,
+                0.7
+            );
 
             // Approximate horizontal head rotation
 
@@ -1007,16 +1013,6 @@
                 //-0.7,
                 //0.7
             //);
-
-            // Correct rotation direction for mirrored selfie view
-
-            mask.rotation.z = -roll;
-
-            mask.rotation.y = THREE.MathUtils.clamp(
-                -noseOffset * 1.3,
-                -0.7,
-                0.7
-            );
 
         }
 
