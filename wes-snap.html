@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WES SNAP | Sri Lankan Mask AR Experience</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Faustina:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Three.js import map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #7D1017;
+            --primary-container: #9E2A2B;
+            --secondary: #9B4500;
+            --background: #FFF8F5;
+            --surface: #FFFFFF;
+            --text: #1E1B19;
+            --muted: #756B67;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            width: 100%;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Faustina', serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            padding: 45px 20px 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Faustina', serif;
+            font-size: clamp(38px, 5vw, 55px);
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 650px;
+            margin: auto;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .snap-label {
+            display: inline-block;
+            background: #F4E3DF;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 7px 16px;
+            border-radius: 30px;
+            margin-bottom: 15px;
+        }
+
+        /* MAIN LAYOUT */
+
+        .main-container {
+            width: min(1100px, 92%);
+            margin: 20px auto 60px;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        /* CAMERA */
+
+        .camera-card {
+            background: white;
+            padding: 15px;
+            border-radius: 22px;
+            box-shadow: 0 8px 30px rgba(70,20,20,0.07);
+        }
+
+        .camera-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #201B1A;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        #cameraVideo,
+        #threeCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #cameraVideo {
+            object-fit: fill;
+            transform: scaleX(-1);
+        }
+
+        #threeCanvas {
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .camera-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            z-index: 3;
+        }
+
+        .camera-placeholder span {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .camera-placeholder p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #DDD;
+        }
+
+        /* CAMERA CONTROLS */
+
+        .camera-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-container);
+        }
+
+        .btn-secondary {
+            background: #F2E5E1;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: #EAD5CF;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* STATUS */
+
+        .status {
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--muted);
+            min-height: 20px;
+        }
+
+        /* SIDE PANEL */
+
+        .side-panel {
+            background: white;
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 8px 30px rgba(70,20,20,0.07);
+        }
+
+        .side-panel h2 {
+            font-family: 'Faustina', serif;
+            color: var(--primary);
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .control-section {
+            margin-bottom: 25px;
+        }
+
+        .control-section h3 {
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        /* MODE BUTTONS */
+
+        .mode-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 11px 5px;
+            background: #F4EFEC;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* MASK SELECTOR */
+
+        .mask-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .mask-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: #FAF5F2;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            text-align: left;
+            width: 100%;
+            color: var(--text);
+        }
+
+        .mask-option.active {
+            border-color: var(--primary);
+            background: #F9EAE7;
+        }
+
+        .mask-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            background: #EBD8D2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .mask-name {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .mask-description {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        /* INFORMATION */
+
+        .info-box {
+            background: #FFF4EC;
+            border-left: 4px solid var(--secondary);
+            padding: 13px;
+            border-radius: 7px;
+            font-size: 11px;
+            color: #68402A;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media(max-width: 800px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .side-panel {
+                order: 2;
+            }
+
+            nav {
+                padding: 15px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="index.html" class="logo">WES</a>
+        <a href="index.html" class="back-link">← Back to WES</a>
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <span class="snap-label">WES DIGITAL EXPERIENCE</span>
+
+        <h1>WES SNAP</h1>
+
+        <p>
+            Experience the beauty of Sri Lankan traditional masks.
+            Choose a mask, turn on your camera and discover a new
+            way to connect with our cultural heritage.
+        </p>
+
+    </section>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-container">
+
+        <!-- CAMERA AREA -->
+
+        <section class="camera-card">
+
+            <div class="camera-stage" id="cameraStage">
+
+                <video
+                    id="cameraVideo"
+                    autoplay
+                    muted
+                    playsinline>
+                </video>
+
+                <div id="threeCanvas"></div>
+
+                <div class="camera-placeholder" id="placeholder">
+
+                    <span>📷</span>
+
+                    <p>
+                        Your camera experience will appear here.<br>
+                        Press Start Camera to begin.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="camera-controls">
+
+                <button
+                    class="btn btn-primary"
+                    id="startBtn">
+                    Start Camera
+                </button>
+
+                <button
+                    class="btn btn-secondary"
+                    id="stopBtn"
+                    disabled>
+                    Stop Camera
+                </button>
+
+            </div>
+
+            <div class="status" id="status">
+                Camera is not started.
+            </div>
+
+        </section>
+
+        <!-- SIDE PANEL -->
+
+        <aside class="side-panel">
+
+            <h2>Snap Studio</h2>
+
+            <!-- TRACKING MODE -->
+
+            <div class="control-section">
+
+                <h3>Tracking Mode</h3>
+
+                <div class="mode-buttons">
+
+                    <button
+                        class="mode-btn active"
+                        id="singleBtn">
+                        Single Face
+                    </button>
+
+                    <button
+                        class="mode-btn"
+                        id="multiBtn">
+                        Multi Face
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- MASK SELECTION -->
+
+            <div class="control-section">
+
+                <h3>Choose Your Mask</h3>
+
+                <div class="mask-list">
+
+                    <button
+                        class="mask-option active"
+                        data-mask="gurulu">
+
+                        <span class="mask-icon">🎭</span>
+
+                        <span>
+                            <div class="mask-name">
+                                Gurulu Raksha
+                            </div>
+
+                            <div class="mask-description">
+                                Traditional protective mask
+                            </div>
+                        </span>
+
+                    </button>
+
+                    <button
+                        class="mask-option"
+                        data-mask="naga">
+
+                        <span class="mask-icon">🐍</span>
+
+                        <span>
+                            <div class="mask-name">
+                                Naga Raksha
+                            </div>
+
+                            <div class="mask-description">
+                                Serpent-inspired mask
+                            </div>
+                        </span>
+
+                    </button>
+
+                    <button
+                        class="mask-option"
+                        data-mask="mayura">
+
+                        <span class="mask-icon">🦚</span>
+
+                        <span>
+                            <div class="mask-name">
+                                Mayura Raksha
+                            </div>
+
+                            <div class="mask-description">
+                                Peacock-inspired mask
+                            </div>
+                        </span>
+
+                    </button>
+
+                    <button
+                        class="mask-option"
+                        data-mask="gini">
+
+                        <span class="mask-icon">🔥</span>
+
+                        <span>
+                            <div class="mask-name">
+                                Gini Raksha
+                            </div>
+
+                            <div class="mask-description">
+                                Fire-inspired mask
+                            </div>
+                        </span>
+
+                    </button>
+
+                    <button
+                        class="mask-option"
+                        data-mask="gara">
+
+                        <span class="mask-icon">🎭</span>
+
+                        <span>
+                            <div class="mask-name">
+                                Gara Yaka
+                            </div>
+
+                            <div class="mask-description">
+                                Traditional demon mask
+                            </div>
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- INFORMATION -->
+
+            <div class="info-box">
+
+                <strong>How to use WES SNAP</strong>
+
+                <br><br>
+
+                1. Select a traditional mask.<br>
+                2. Choose single or multi-face mode.<br>
+                3. Start your front camera.<br>
+                4. Position your face in the camera.<br>
+                5. Enjoy the AR experience!
+
+            </div>
+
+        </aside>
+
+    </main>
+
+    <footer>
+        WES – Preserving Sri Lankan Cultural Heritage Through Technology
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script type="module">
+
+        import * as THREE from 'three';
+
+        import { GLTFLoader } from
+        'three/addons/loaders/GLTFLoader.js';
+
+        import {
+            FaceLandmarker,
+            FilesetResolver
+        } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
+
+
+        // -----------------------------------
+        // HTML ELEMENTS
+        // -----------------------------------
+
+        const video = document.getElementById('cameraVideo');
+
+        const placeholder = document.getElementById('placeholder');
+
+        const statusText = document.getElementById('status');
+
+        const startBtn = document.getElementById('startBtn');
+
+        const stopBtn = document.getElementById('stopBtn');
+
+        const singleBtn = document.getElementById('singleBtn');
+
+        const multiBtn = document.getElementById('multiBtn');
+
+
+        // -----------------------------------
+        // MASK MODEL PATHS
+        // -----------------------------------
+
+        const maskPaths = {
+
+            gurulu: 'models/gurulu-raksha-mask.glb',
+
+            naga: 'models/naga-raksha-mask.glb',
+
+            mayura: 'models/mayura-raksha-mask.glb',
+
+            gini: 'models/gini-raksha-mask.glb',
+
+            gara: 'models/gara-yaka-mask.glb'
+
+        };
+
+
+        // -----------------------------------
+        // VARIABLES
+        // -----------------------------------
+
+        let cameraStream = null;
+
+        let faceLandmarker = null;
+
+        let animationId = null;
+
+        let currentMode = 'single';
+
+        let currentMask = 'gurulu';
+
+        let maskTemplate = null;
+
+        let faceMasks = [];
+
+        let lastVideoTime = -1;
+
+        let renderer;
+
+        let scene;
+
+        let camera;
+
+        let isRunning = false;
+
+
+        // -----------------------------------
+        // THREE.JS SETUP
+        // -----------------------------------
+
+        const canvasContainer =
+            document.getElementById('threeCanvas');
+
+
+        function setupThreeJS() {
+
+            scene = new THREE.Scene();
+
+            camera = new THREE.OrthographicCamera(
+                -1, 1, 1, -1, 0.1, 100
+            );
+
+            camera.position.z = 10;
+
+            renderer = new THREE.WebGLRenderer({
+                alpha: true,
+                antialias: true
+            });
+
+            renderer.setPixelRatio(
+                Math.min(window.devicePixelRatio, 2)
+            );
+
+            renderer.setSize(
+                canvasContainer.clientWidth,
+                canvasContainer.clientHeight
+            );
+
+            renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+            canvasContainer.appendChild(renderer.domElement);
+
+
+            // Lighting
+
+            const ambientLight = new THREE.AmbientLight(
+                0xffffff,
+                2
+            );
+
+            scene.add(ambientLight);
+
+
+            const directionalLight =
+                new THREE.DirectionalLight(
+                    0xffffff,
+                    2
+                );
+
+            directionalLight.position.set(0, 2, 5);
+
+            scene.add(directionalLight);
+
+
+            window.addEventListener('resize', resizeRenderer);
+
+        }
+
+
+        function resizeRenderer() {
+
+            if (!renderer) return;
+
+            const width = canvasContainer.clientWidth;
+
+            const height = canvasContainer.clientHeight;
+
+            const aspect = width / height;
+
+            camera.left = -aspect;
+
+            camera.right = aspect;
+
+            camera.top = 1;
+
+            camera.bottom = -1;
+
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(width, height);
+
+        }
+
+
+        // -----------------------------------
+        // LOAD MEDIAPIPE FACE TRACKER
+        // -----------------------------------
+
+        async function setupFaceLandmarker() {
+
+            statusText.textContent =
+                'Loading face tracking system...';
+
+            const vision =
+                await FilesetResolver.forVisionTasks(
+                    'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+                );
+
+
+            faceLandmarker =
+                await FaceLandmarker.createFromOptions(
+                    vision,
+                    {
+                        baseOptions: {
+
+                            modelAssetPath:
+                            'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'
+
+                        },
+
+                        runningMode: 'VIDEO',
+
+                        numFaces:
+                            currentMode === 'single' ? 1 : 5,
+
+                        minFaceDetectionConfidence: 0.5,
+
+                        minFacePresenceConfidence: 0.5,
+
+                        minTrackingConfidence: 0.5
+
+                    }
+                );
+
+        }
+
+
+        // -----------------------------------
+        // LOAD MASK MODEL
+        // -----------------------------------
+
+        async function loadMask(maskName) {
+
+            statusText.textContent =
+                'Loading selected mask...';
+
+            const loader = new GLTFLoader();
+
+            try {
+
+                const gltf = await loader.loadAsync(
+                    maskPaths[maskName]
+                );
+
+                maskTemplate = gltf.scene;
+
+                // Center model around its origin
+
+                const box = new THREE.Box3()
+                    .setFromObject(maskTemplate);
+
+                const center = new THREE.Vector3();
+
+                box.getCenter(center);
+
+                maskTemplate.position.sub(center);
+
+                box.setFromObject(maskTemplate);
+
+                const size = new THREE.Vector3();
+
+                box.getSize(size);
+
+                const maxDimension = Math.max(
+                    size.x,
+                    size.y,
+                    size.z
+                );
+
+                if (maxDimension > 0) {
+
+                    maskTemplate.scale.multiplyScalar(
+                        1 / maxDimension
+                    );
+
+                }
+
+                // Clear previous masks
+
+                faceMasks.forEach(mask => {
+                    scene.remove(mask);
+                });
+
+                faceMasks = [];
+
+                statusText.textContent =
+                    'Mask loaded successfully.';
+
+            } catch (error) {
+
+                console.error(error);
+
+                statusText.textContent =
+                    'Could not load mask. Check the GLB file path.';
+
+                maskTemplate = null;
+
+            }
+
+        }
+
+
+        // -----------------------------------
+        // CREATE MASK FOR EACH FACE
+        // -----------------------------------
+
+        function createFaceMask() {
+
+            if (!maskTemplate) return null;
+
+            const mask = maskTemplate.clone(true);
+
+            scene.add(mask);
+
+            return mask;
+
+        }
+
+
+        // -----------------------------------
+        // UPDATE MASK POSITION
+        // -----------------------------------
+
+        function updateMask(mask, landmarks) {
+
+            if (!mask || !landmarks) return;
+
+
+            // Face landmark positions
+
+            const leftSide = landmarks[234];
+
+            const rightSide = landmarks[454];
+
+            const forehead = landmarks[10];
+
+            const chin = landmarks[152];
+
+            const leftEye = landmarks[33];
+
+            const rightEye = landmarks[263];
+
+            const nose = landmarks[1];
+
+
+            // Face centre
+
+            const centerX =
+                (leftSide.x + rightSide.x) / 2;
+
+            const centerY =
+                (forehead.y + chin.y) / 2;
+
+
+            // Convert camera coordinates to Three.js coordinates.
+            // The camera image is mirrored for selfie viewing.
+
+            const aspect =
+                canvasContainer.clientWidth /
+                canvasContainer.clientHeight;
+
+            const x = (0.5 - centerX) * 2 * aspect;
+
+            const y = (0.5 - centerY) * 2;
+
+
+            // Estimate face width
+
+            const faceWidth =
+                Math.abs(rightSide.x - leftSide.x) *
+                2 * aspect;
+
+
+            // Position mask
+
+            mask.position.x = x;
+
+            mask.position.y = y;
+
+            mask.position.z = 0;
+
+
+            // Scale mask relative to face width
+
+            const targetWidth = faceWidth * 1.35;
+
+            mask.scale.setScalar(targetWidth);
+
+
+            // Estimate head roll from eye corners
+
+            const eyeX =
+                (rightEye.x - leftEye.x);
+
+            const eyeY =
+                (rightEye.y - leftEye.y);
+
+            const roll = Math.atan2(
+                eyeY,
+                eyeX
+            );
+
+            mask.rotation.z = roll;
+
+
+            // Approximate horizontal head rotation
+
+            const noseOffset =
+                (nose.x - centerX) /
+                Math.max(
+                    Math.abs(rightSide.x - leftSide.x),
+                    0.001
+                );
+
+            mask.rotation.y = THREE.MathUtils.clamp(
+                noseOffset * 1.3,
+                -0.7,
+                0.7
+            );
+
+        }
+
+
+        // -----------------------------------
+        // FACE TRACKING LOOP
+        // -----------------------------------
+
+        function detectFaces() {
+
+            if (!isRunning || !faceLandmarker) return;
+
+            if (
+                video.readyState >= 2 &&
+                video.currentTime !== lastVideoTime
+            ) {
+
+                lastVideoTime = video.currentTime;
+
+                const results =
+                    faceLandmarker.detectForVideo(
+                        video,
+                        performance.now()
+                    );
+
+
+                const faces = results.faceLandmarks || [];
+
+
+                // Create masks when faces appear
+
+                while (faceMasks.length < faces.length) {
+
+                    const newMask = createFaceMask();
+
+                    if (!newMask) break;
+
+                    faceMasks.push(newMask);
+
+                }
+
+
+                // Update each detected face
+
+                faceMasks.forEach((mask, index) => {
+
+                    if (index < faces.length) {
+
+                        mask.visible = true;
+
+                        updateMask(
+                            mask,
+                            faces[index]
+                        );
+
+                    } else {
+
+                        mask.visible = false;
+
+                    }
+
+                });
+
+
+                statusText.textContent =
+                    faces.length > 0
+                    ? `${faces.length} face(s) detected.`
+                    : 'Looking for faces...';
+
+            }
+
+
+            renderer.render(scene, camera);
+
+            animationId = requestAnimationFrame(detectFaces);
+
+        }
+
+
+        // -----------------------------------
+        // START CAMERA
+        // -----------------------------------
+
+        async function startCamera() {
+
+            try {
+
+                startBtn.disabled = true;
+
+                statusText.textContent =
+                    'Requesting camera permission...';
+
+
+                // Front camera
+
+                cameraStream =
+                    await navigator.mediaDevices.getUserMedia({
+
+                        video: {
+
+                            facingMode: 'user',
+
+                            width: {
+                                ideal: 1280
+                            },
+
+                            height: {
+                                ideal: 720
+                            }
+
+                        },
+
+                        audio: false
+
+                    });
+
+
+                video.srcObject = cameraStream;
+
+                await video.play();
+
+
+                // Initialize systems
+
+                if (!renderer) {
+
+                    setupThreeJS();
+
+                }
+
+
+                if (!faceLandmarker) {
+
+                    await setupFaceLandmarker();
+
+                }
+
+
+                if (!maskTemplate) {
+
+                    await loadMask(currentMask);
+
+                }
+
+
+                if (!maskTemplate) {
+
+                    throw new Error(
+                        'Mask model could not be loaded.'
+                    );
+
+                }
+
+
+                placeholder.style.display = 'none';
+
+                stopBtn.disabled = false;
+
+                isRunning = true;
+
+                statusText.textContent =
+                    'Camera started. Looking for faces...';
+
+                detectFaces();
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                statusText.textContent =
+                    'Camera or tracking error: ' + error.message;
+
+                stopCamera();
+
+            } finally {
+
+                startBtn.disabled = false;
+
+            }
+
+        }
+
+
+        // -----------------------------------
+        // STOP CAMERA
+        // -----------------------------------
+
+        function stopCamera() {
+
+            isRunning = false;
+
+            if (animationId) {
+
+                cancelAnimationFrame(animationId);
+
+                animationId = null;
+
+            }
+
+
+            if (cameraStream) {
+
+                cameraStream.getTracks().forEach(track => {
+                    track.stop();
+                });
+
+                cameraStream = null;
+
+            }
+
+
+            video.srcObject = null;
+
+            if (faceMasks.length) {
+
+                faceMasks.forEach(mask => {
+                    mask.visible = false;
+                });
+
+            }
+
+            placeholder.style.display = 'flex';
+
+            stopBtn.disabled = true;
+
+            statusText.textContent =
+                'Camera stopped.';
+
+        }
+
+
+        // -----------------------------------
+        // CHANGE TRACKING MODE
+        // -----------------------------------
+
+        async function changeMode(mode) {
+
+            currentMode = mode;
+
+            singleBtn.classList.toggle(
+                'active',
+                mode === 'single'
+            );
+
+            multiBtn.classList.toggle(
+                'active',
+                mode === 'multi'
+            );
+
+
+            if (!isRunning) return;
+
+
+            // Recreate tracker with new face limit
+
+            if (faceLandmarker) {
+
+                faceLandmarker.close();
+
+                faceLandmarker = null;
+
+            }
+
+            try {
+
+                await setupFaceLandmarker();
+
+                statusText.textContent =
+                    mode === 'single'
+                    ? 'Single-face tracking enabled.'
+                    : 'Multi-face tracking enabled.';
+
+            } catch (error) {
+
+                console.error(error);
+
+                statusText.textContent =
+                    'Could not change tracking mode.';
+
+            }
+
+        }
+
+
+        // -----------------------------------
+        // CHANGE MASK
+        // -----------------------------------
+
+        async function changeMask(maskName) {
+
+            currentMask = maskName;
+
+            document.querySelectorAll('.mask-option')
+                .forEach(button => {
+
+                    button.classList.toggle(
+                        'active',
+                        button.dataset.mask === maskName
+                    );
+
+                });
+
+
+            await loadMask(maskName);
+
+        }
+
+
+        // -----------------------------------
+        // BUTTON EVENTS
+        // -----------------------------------
+
+        startBtn.addEventListener(
+            'click',
+            startCamera
+        );
+
+        stopBtn.addEventListener(
+            'click',
+            stopCamera
+        );
+
+        singleBtn.addEventListener(
+            'click',
+            () => changeMode('single')
+        );
+
+        multiBtn.addEventListener(
+            'click',
+            () => changeMode('multi')
+        );
+
+
+        document.querySelectorAll('.mask-option')
+            .forEach(button => {
+
+                button.addEventListener('click', () => {
+
+                    changeMask(button.dataset.mask);
+
+                });
+
+            });
+
+
+        // -----------------------------------
+        // INITIAL SETUP
+        // -----------------------------------
+
+        setupThreeJS();
+
+        resizeRenderer();
+
+    </script>
+
+</body>
+</html>
