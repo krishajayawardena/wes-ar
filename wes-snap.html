@@ -855,9 +855,9 @@
 
                 if (maxDimension > 0) {
 
-                    maskTemplate.scale.multiplyScalar(
-                        1 / maxDimension
-                    );
+                    const normalizedScale = 1 / maxDimension;
+                    maskTemplate.scale.setScalar(normalizedScale);
+                    maskTemplate.userData.normalizedScale = normalizedScale;
 
                 }
 
@@ -968,9 +968,14 @@
 
             // Scale mask relative to face width
 
-            const targetWidth = faceWidth * 1.35;
+            const targetWidth = faceWidth * 2.0;
 
-            mask.scale.setScalar(targetWidth);
+            const normalizedScale =
+                maskTemplate.userData.normalizedScale || 1;
+
+            mask.scale.setScalar(
+                targetWidth * normalizedScale
+            );
 
 
             // Estimate head roll from eye corners
@@ -986,8 +991,7 @@
                 eyeX
             );
 
-            mask.rotation.z = roll;
-
+            //mask.rotation.z = roll;
 
             // Approximate horizontal head rotation
 
@@ -998,8 +1002,18 @@
                     0.001
                 );
 
+            //mask.rotation.y = THREE.MathUtils.clamp(
+              //  noseOffset * 1.3,
+                //-0.7,
+                //0.7
+            //);
+
+            // Correct rotation direction for mirrored selfie view
+
+            mask.rotation.z = -roll;
+
             mask.rotation.y = THREE.MathUtils.clamp(
-                noseOffset * 1.3,
+                -noseOffset * 1.3,
                 -0.7,
                 0.7
             );
