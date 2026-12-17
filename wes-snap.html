@@ -588,34 +588,31 @@
         // -----------------------------------
 
         const slug = n => n.toLowerCase().replaceAll(' ', '-');
-        const SANNI = ['Bhuta','Abhuta','Amukku','Vedi','Vatha','Pith','Slesma','Kana','Kora',
+        const SANNI = ['Bhuta','Abhuta','Amukku','Vedi','Vatha','Pith','Murthu','Kana','Kora',
             'Bihiri','Golu','Gini Jala','Jala','Gulma','Demala','Naga','Deva','Maru'];
 
         const SETS = {
             raksha: { title: 'Raksha Masks', masks: [
-                ['gurulu', 'Gurulu Raksha', '🎭', 'models/gurulu-raksha-mask.glb'],
-                ['naga', 'Naga Raksha', '🐍', 'models/naga-raksha-mask.glb'],
-                ['mayura', 'Mayura Raksha', '🦚', 'models/mayura-raksha-mask.glb'],
-                ['gini', 'Gini Raksha', '🔥', 'models/gini-raksha-mask.glb'],
-                ['gara', 'Gara Yaka', '👹', 'models/gara-yaka-mask.glb']
+                ['gurulu', 'Gurulu Raksha', 'images/GuruluRakshaMask.jpg', 'models/gurulu-raksha-mask.glb'],
+                ['naga', 'Naga Raksha', 'images/NagaRakshaMask.jpg', 'models/naga-raksha-mask.glb'],
+                ['mayura', 'Mayura Raksha', 'images/MayuraRakshaMask.jpg', 'models/mayura-raksha-mask.glb'],
+                ['gini', 'Gini Raksha', 'images/GiniRakshaMask.jpg', 'models/gini-raksha-mask.glb'],
+                ['gara', 'Gara Yaka', 'images/GaraYakaMask.jpg', 'models/gara-yaka-mask.glb']
             ]},
             sanniya: { title: 'Daha Ata Sanniya', masks: SANNI.map(n => [
                 slug(n), n + ' Sanniya',
-                'images/' + encodeURIComponent(n + ' Sanniya') + '.jpg',
+                `images/${{ Bhuta: 'Butha', Abhuta: 'Abhutha', 'Gini Jala': 'Ginijala' }[n] || n}SanniyaMask.jpg`,
                 `models/${slug(n)}-sanniya.glb`
             ])}
         };
-        // these two picture files have no space in their names
-        SETS.sanniya.masks.forEach(m => {
-            if (m[0] === 'deva') m[2] = 'images/DevaSanniya.jpg';
-            if (m[0] === 'maru') m[2] = 'images/MaruSanniya.jpg';
-        });
+        SETS.raksha.allImage = 'images/AllYakaMask.jpg';
+        SETS.sanniya.allImage = 'images/AllSanniMask.jpg';
 
         const params = new URLSearchParams(location.search);
         const setId = SETS[params.get('set')] ? params.get('set') : null;
         const masks = setId ? SETS[setId].masks : [];
         const iconHtml = icon => icon.startsWith('images/')
-            ? `<img src="${icon}" alt="">` : `<span class="big">${icon}</span>`;
+            ? `<img src="${icon}" alt="" onerror="this.outerHTML='🎉'">` : `<span class="big">${icon}</span>`;
 
 
         // -----------------------------------
@@ -1205,7 +1202,7 @@
 
         function buildList() {
             const list = document.querySelector('.mask-list');
-            [...masks, ['all', 'All Masks', '🎉']].forEach(([id, name, icon]) => {
+            [...masks, ['all', 'All Masks', SETS[setId].allImage]].forEach(([id, name, icon]) => {
                 const b = document.createElement('button');
                 b.className = 'mask-option' + (id === currentMask ? ' active' : '');
                 b.dataset.mask = id;
@@ -1225,7 +1222,7 @@
             for (const [id, set] of Object.entries(SETS)) {
                 menu.insertAdjacentHTML('beforeend', `<h2>${set.title}</h2><div class="cards"></div>`);
                 const grid = menu.lastElementChild;
-                [...set.masks, ['all', 'All Masks', '🎉']].forEach(([mask, name, icon]) => {
+                [...set.masks, ['all', 'All Masks', set.allImage]].forEach(([mask, name, icon]) => {
                     const a = document.createElement('a');
                     a.href = `wes-snap.html?set=${id}&mask=${mask}`;
                     a.innerHTML = `${iconHtml(icon)}<div>${name}</div>`;
