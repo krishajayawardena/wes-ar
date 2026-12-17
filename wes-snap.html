@@ -555,7 +555,7 @@
         const DEFAULT_FIT = { scale: 1.5, y: 0.1, z: 0, turn: 0 };
         const MASK_FIT = {
             gurulu: { scale: 3.5, y: 0.5 },
-            naga:   { scale: 3.0, y: 0.45 },
+            naga:   { scale: 3.0, y: 0.45, turn: Math.PI },
             mayura: { scale: 3.0, y: 0.45 },
             gini:   { scale: 3.0, y: 0.55 },
             gara:   { scale: 3.5, y: 0.3 }
@@ -588,8 +588,7 @@
         // -----------------------------------
 
         const slug = n => n.toLowerCase().replaceAll(' ', '-');
-        const SANNI = ['Bhuta','Abhuta','Amukku','Vedi','Vatha','Pith','Murthu','Kana','Kora',
-            'Bihiri','Golu','Gini Jala','Jala','Gulma','Demala','Naga','Deva','Maru'];
+        const SANNI = ['Deva','Vatha','Ginijala','Pith','Amukku','Abhutha','Naga','Murthu','Demala','Kora','Golu','Butha','Kana','Jala','Bihiri','Vedi','Maru','Gulma'];
 
         const SETS = {
             raksha: { title: 'Raksha Masks', masks: [
@@ -601,8 +600,8 @@
             ]},
             sanniya: { title: 'Daha Ata Sanniya', masks: SANNI.map(n => [
                 slug(n), n + ' Sanniya',
-                `images/${{ Bhuta: 'Butha', Abhuta: 'Abhutha', 'Gini Jala': 'Ginijala' }[n] || n}SanniyaMask.jpg`,
-                `models/${slug(n)}-sanniya.glb`
+                `images/${n}SanniyaMask.jpg`,
+                `models/${slug(n)}-sanniya-mask.glb`
             ])}
         };
         SETS.raksha.allImage = 'images/AllYakaMask.jpg';
