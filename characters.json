@@ -13,13 +13,6 @@
     "model": "models/gurulu-raksha.glb",
     "anchor": "gurulu-raksha"
   },
-  "maru-raksha": {
-    "name": "Maru Raksha",
-    "description": "Characterized by extreme ferocity, prominent fangs, and wild cobra-hood framing, representing the destructive force of death in traditional ritual dance.",
-    "category": "raksha.html",
-    "model": "models/maru-raksha.glb",
-    "anchor": "maru-raksha"
-  },
   "gini-raksha": {
     "name": "Gini Raksha",
     "description": "Painted in fiery reds, oranges, and yellows with flame-like crests, symbolizing the purifying power of fire to burn away misfortune and negativity.",
@@ -33,13 +26,6 @@
     "category": "raksha.html",
     "model": "models/mayura-raksha.glb",
     "anchor": "mayura-raksha"
-  },
-  "gara-yakka": {
-    "name": "Gara Yakka",
-    "description": "Though technically a benevolent demon rather than a Rakshasa, the Gara mask (with three cobra hoods and a wide, toothy grin) is essential at the end of Tovil, Devol Madu, and Gammaduwa ceremonies to cleanse participants and homes of impurities and evil eye.",
-    "category": "raksha.html",
-    "model": "models/gara-yakka.glb",
-    "anchor": "gara-yakka"
   },
   "raja-kolama": {
     "name": "Raja Kolama",
@@ -104,152 +90,12 @@
     "model": "models/salu-paliya.glb",
     "anchor": "salu-paliya"
   },
-  "kendi-paliya": {
-    "name": "Kendi Paliya",
-    "description": "Carries a ceremonial water pitcher (kendiya) to sprinkle blessed water across the ritual space and patient for spiritual purification.",
-    "category": "ata-paliya.html",
-    "model": "models/kendi-paliya.glb",
-    "anchor": "kendi-paliya"
-  },
-  "kalas-paliya": {
-    "name": "Kalas Paliya",
-    "description": "Dances with a decorated clay pot (kalasa) symbolizing prosperity, abundance, and the complete removal of bad omens.",
-    "category": "ata-paliya.html",
-    "model": "models/kalas-paliya.glb",
-    "anchor": "kalas-paliya"
-  },
-  "anguru-dummala-paliya": {
-    "name": "Anguru Dummala Paliya",
-    "description": "Throws dummala (tree resin) onto glowing embers, creating dramatic bursts of fire and fragrant smoke to purify the ritual space.",
-    "category": "ata-paliya.html",
-    "model": "models/anguru-dummala-paliya.glb",
-    "anchor": "anguru-dummala-paliya"
-  },
-  "dalumura-paliya": {
-    "name": "Dalumura Paliya",
-    "description": "Offers fresh betel leaves to respectfully invite benevolent deities and appease wandering spirits during the ceremony.",
-    "category": "ata-paliya.html",
-    "model": "models/dalumura-paliya.glb",
-    "anchor": "dalumura-paliya"
-  },
-  "suvanda-mal-paliya": {
-    "name": "Suvanda Mal Paliya",
-    "description": "Also known as the dance of Minister Suvanda Mal in the Matara tradition, offering fragrant temple flowers to bless and restore the patient.",
-    "category": "ata-paliya.html",
-    "model": "models/suvanda-mal-paliya.glb",
-    "anchor": "suvanda-mal-paliya"
-  },
   "kalu-kumara-suniyam-yakshaniya": {
-    "name": "Kalu Kumara / Suniyam Yakshaniya",
-    "description": "Depicts specific spirit manifestations—such as Suniyam Yakshaniya appearing in three stages (a beautiful maiden, a pregnant woman, and a mother carrying a child), alongside Kalu Yaka, Vatha Kumara, and Kalu Kumara.",
+    "name": "Kalu Kumara",
+    "description": "A spirit apparition of the Ata Paliya healing ritual.",
     "category": "ata-paliya.html",
-    "model": "models/kalu-kumara-suniyam-yakshaniya.glb",
+    "model": "models/kalu-kumara-paliya.glb",
     "anchor": "kalu-kumara-paliya"
-  },
-  "bhuta-sanniya": {
-    "name": "Butha Sanniya",
-    "description": "Mental derangement, listlessness, and spirit possession.",
-    "category": "sanni-yakuma.html",
-    "model": "models/butha-sanniya.glb",
-    "anchor": "sanni-12"
-  },
-  "abhuta-sanniya": {
-    "name": "Abhutha Sanniya",
-    "description": "Non-spirit-related insanity, fainting, and unconsciousness.",
-    "category": "sanni-yakuma.html",
-    "model": "models/abhutha-sanniya.glb",
-    "anchor": "sanni-06"
-  },
-  "amukku-sanniya": {
-    "name": "Amukku Sanniya",
-    "description": "Vomiting, stomach cramps, and body twisting/trembling.",
-    "category": "sanni-yakuma.html",
-    "model": "models/amukku-sanniya.glb",
-    "anchor": "sanni-05"
-  },
-  "vedi-sanniya": {
-    "name": "Vedi Sanniya",
-    "description": "Fever, boils, and ailments linked to hunting and forest spirits.",
-    "category": "sanni-yakuma.html",
-    "model": "models/vedi-sanniya.glb",
-    "anchor": "sanni-16"
-  },
-  "vatha-sanniya": {
-    "name": "Vatha Sanniya",
-    "description": "Paralysis, rheumatism, flatulence, and shaking limbs.",
-    "category": "sanni-yakuma.html",
-    "model": "models/vatha-sanniya.glb",
-    "anchor": "sanni-02"
-  },
-  "pith-sanniya": {
-    "name": "Pith Sanniya",
-    "description": "Biliousness, liver disorders, and high fever.",
-    "category": "sanni-yakuma.html",
-    "model": "models/pith-sanniya.glb",
-    "anchor": "sanni-04"
-  },
-  "kana-sanniya": {
-    "name": "Kana Sanniya",
-    "description": "Blindness and severe eye diseases.",
-    "category": "sanni-yakuma.html",
-    "model": "models/kana-sanniya.glb",
-    "anchor": "sanni-13"
-  },
-  "kora-sanniya": {
-    "name": "Kora Sanniya",
-    "description": "Lameness and paralysis of the legs.",
-    "category": "sanni-yakuma.html",
-    "model": "models/kora-sanniya.glb",
-    "anchor": "sanni-10"
-  },
-  "bihiri-sanniya": {
-    "name": "Bihiri Sanniya",
-    "description": "Deafness and loss of hearing.",
-    "category": "sanni-yakuma.html",
-    "model": "models/bihiri-sanniya.glb",
-    "anchor": "sanni-15"
-  },
-  "golu-sanniya": {
-    "name": "Golu Sanniya",
-    "description": "Dumbness and speech loss.",
-    "category": "sanni-yakuma.html",
-    "model": "models/golu-sanniya.glb",
-    "anchor": "sanni-11"
-  },
-  "gini-jala-sanniya": {
-    "name": "Ginijala Sanniya",
-    "description": "High burning fevers, malaria, and severe headaches.",
-    "category": "sanni-yakuma.html",
-    "model": "models/ginijala-sanniya.glb",
-    "anchor": "sanni-03"
-  },
-  "jala-sanniya": {
-    "name": "Jala Sanniya",
-    "description": "Cholera, dysentery, chills, and watery vomiting.",
-    "category": "sanni-yakuma.html",
-    "model": "models/jala-sanniya.glb",
-    "anchor": "sanni-14"
-  },
-  "gulma-sanniya": {
-    "name": "Gulma Sanniya",
-    "description": "Parasitic worms, abdominal swelling, and loss of appetite.",
-    "category": "sanni-yakuma.html",
-    "model": "models/gulma-sanniya.glb",
-    "anchor": "sanni-18"
-  },
-  "demala-sanniya": {
-    "name": "Demala Sanniya",
-    "description": "Delirium, nightmares, and speaking unintelligible languages.",
-    "category": "sanni-yakuma.html",
-    "model": "models/demala-sanniya.glb",
-    "anchor": "sanni-09"
-  },
-  "naga-sanniya": {
-    "name": "Naga Sanniya",
-    "description": "Snakebites, snake-related nightmares, and skin peeling or swelling.",
-    "category": "sanni-yakuma.html",
-    "model": "models/naga-sanniya.glb",
-    "anchor": "sanni-07"
   },
   "deva-sanniya": {
     "name": "Deva Sanniya",
@@ -272,11 +118,11 @@
     "model": "models/police-kolama.glb",
     "anchor": "police-kolama"
   },
-  "murthu-sanniya": {
-    "name": "Murthu Sanniya",
-    "description": "Absent-mindedness, sweating and burning sensations.",
-    "category": "sanni-yakuma.html",
-    "model": "models/murthu-sanniya.glb",
-    "anchor": "sanni-08"
+  "gara-yaka": {
+    "name": "Gara Yakka",
+    "description": "Though technically a benevolent demon rather than a Rakshasa, the Gara mask (with three cobra hoods and a wide, toothy grin) is essential at the end of Tovil, Devol Madu, and Gammaduwa ceremonies to cleanse participants and homes of impurities and evil eye.",
+    "category": "raksha.html",
+    "model": "models/gara-yaka.glb",
+    "anchor": "gara-yakka"
   }
 }

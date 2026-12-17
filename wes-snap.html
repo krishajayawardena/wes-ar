@@ -541,6 +541,11 @@
 
         import { GLTFLoader } from
         'three/addons/loaders/GLTFLoader.js';
+        import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+        // Sanniya models are Draco-compressed
+        const draco = new DRACOLoader().setDecoderPath(
+            'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/');
 
         import {
             FaceLandmarker,
@@ -588,7 +593,26 @@
         // -----------------------------------
 
         const slug = n => n.toLowerCase().replaceAll(' ', '-');
-        const SANNI = ['Deva','Vatha','Ginijala','Pith','Amukku','Abhutha','Naga','Murthu','Demala','Kora','Golu','Butha','Kana','Jala','Bihiri','Vedi','Maru','Gulma'];
+        const SANNI = [
+            'Deva',
+            'Vatha',
+            // 'Ginijala',   // add when model is uploaded
+            'Pith',
+            'Amukku',
+            // 'Abhutha',   // add when model is uploaded
+            // 'Naga',   // add when model is uploaded
+            // 'Murthu',   // add when model is uploaded
+            'Demala',
+            'Kora',
+            'Golu',
+            'Butha',
+            'Kana',
+            'Jala',
+            'Bihiri',
+            // 'Vedi',   // add when model is uploaded
+            'Maru',
+            // 'Gulma',   // add when model is uploaded
+        ];
 
         const SETS = {
             raksha: { title: 'Raksha Masks', masks: [
@@ -601,7 +625,7 @@
             sanniya: { title: 'Daha Ata Sanniya', masks: SANNI.map(n => [
                 slug(n), n + ' Sanniya',
                 `images/${n}SanniyaMask.jpg`,
-                `models/${slug(n)}-sanniya-mask.glb`
+                `models/${n === 'Pith' ? 'pitha' : slug(n)}-sanniya-mask.glb`
             ])}
         };
         SETS.raksha.allImage = 'images/AllYakaMask.jpg';
@@ -786,7 +810,7 @@
 
         async function loadOne(name) {
             if (templates[name]) return;
-            const gltf = await new GLTFLoader().loadAsync(masks.find(m => m[0] === name)[3]);
+            const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync(masks.find(m => m[0] === name)[3]);
             const model = gltf.scene;
             const box = new THREE.Box3().setFromObject(model);
             const size = box.getSize(new THREE.Vector3());
@@ -795,7 +819,7 @@
             const inner = new THREE.Group();   // width becomes 1
             inner.add(model);
             inner.scale.setScalar(1 / (size.x || 1));
-            inner.rotation.y = MASK_FIT[name]?.turn ?? DEFAULT_FIT.turn;
+            inner.rotation.y = (setId === 'raksha' ? MASK_FIT[name]?.turn : undefined) ?? DEFAULT_FIT.turn;
 
             const holder = new THREE.Group();
             holder.add(inner);
@@ -830,7 +854,7 @@
 
             if (!mask || !landmarks) return;
 
-            const fit = { ...DEFAULT_FIT, ...MASK_FIT[mask.userData.name] };
+            const fit = { ...DEFAULT_FIT, ...(setId === 'raksha' ? MASK_FIT[mask.userData.name] : {}) };
             const aspect = canvasContainer.clientWidth / canvasContainer.clientHeight;
             const mirror = facing === 'user' ? -1 : 1;
 
