@@ -359,6 +359,24 @@
             }
         }
     </style>
+<style>
+#menu{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+#menu h2{margin:28px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cards a{background:#fff;border-radius:14px;padding:12px;text-align:center;text-decoration:none;color:#7A0F18;font:600 13px Poppins,sans-serif}
+.cards img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.cards canvas{display:block;width:110px;height:110px;margin:8px auto 0}
+.big{font-size:44px;display:block;line-height:64px}
+#cameraStage{margin:0 auto}
+.mask-list{max-height:420px;overflow-y:auto}
+.mask-option img{width:36px;height:36px;object-fit:cover;border-radius:8px}
+@media (max-width:900px){
+  .main-container{display:flex!important;flex-direction:column;padding:10px!important;gap:12px}
+  .camera-card,.side-panel{width:100%!important;box-sizing:border-box;padding:12px!important;position:static!important}
+  .camera-controls .btn{flex:1 1 40%}
+  .hero{padding:20px 12px!important}
+}
+</style>
 </head>
 
 <body>
@@ -385,6 +403,8 @@
         </p>
 
     </section>
+
+    <div id="menu" hidden></div>
 
     <!-- MAIN CONTENT -->
 
@@ -482,99 +502,8 @@
 
                 <h3>Choose Your Mask</h3>
 
-                <div class="mask-list">
-
-                    <button
-                        class="mask-option active"
-                        data-mask="gurulu">
-
-                        <span class="mask-icon">🎭</span>
-
-                        <span>
-                            <div class="mask-name">
-                                Gurulu Raksha
-                            </div>
-
-                            <div class="mask-description">
-                                Traditional protective mask
-                            </div>
-                        </span>
-
-                    </button>
-
-                    <button
-                        class="mask-option"
-                        data-mask="naga">
-
-                        <span class="mask-icon">🐍</span>
-
-                        <span>
-                            <div class="mask-name">
-                                Naga Raksha
-                            </div>
-
-                            <div class="mask-description">
-                                Serpent-inspired mask
-                            </div>
-                        </span>
-
-                    </button>
-
-                    <button
-                        class="mask-option"
-                        data-mask="mayura">
-
-                        <span class="mask-icon">🦚</span>
-
-                        <span>
-                            <div class="mask-name">
-                                Mayura Raksha
-                            </div>
-
-                            <div class="mask-description">
-                                Peacock-inspired mask
-                            </div>
-                        </span>
-
-                    </button>
-
-                    <button
-                        class="mask-option"
-                        data-mask="gini">
-
-                        <span class="mask-icon">🔥</span>
-
-                        <span>
-                            <div class="mask-name">
-                                Gini Raksha
-                            </div>
-
-                            <div class="mask-description">
-                                Fire-inspired mask
-                            </div>
-                        </span>
-
-                    </button>
-
-                    <button
-                        class="mask-option"
-                        data-mask="gara">
-
-                        <span class="mask-icon">🎭</span>
-
-                        <span>
-                            <div class="mask-name">
-                                Gara Yaka
-                            </div>
-
-                            <div class="mask-description">
-                                Traditional demon mask
-                            </div>
-                        </span>
-
-                    </button>
-
-                </div>
+                <div class="mask-list"></div>
+                <p><a href="wes-snap.html">← All mask categories</a></p>
 
             </div>
 
@@ -605,6 +534,7 @@
 
     <!-- JAVASCRIPT -->
 
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
     <script type="module">
 
         import * as THREE from 'three';
@@ -624,7 +554,11 @@
         // turn: use Math.PI if the model shows its back.
         const DEFAULT_FIT = { scale: 1.5, y: 0.1, z: 0, turn: 0 };
         const MASK_FIT = {
-            gurulu: {}, naga: {}, mayura: {}, gini: {}, gara: {}
+            gurulu: { scale: 2.5, y: 0.6 },
+            naga:   { scale: 2.8, y: 0.5 },
+            mayura: { scale: 2.8, y: 0.55 },
+            gini:   { scale: 3.0, y: 0.65 },
+            gara:   { scale: 2.5, y: 0.3 }
         };
 
         let facing = 'user';   // 'user' = front, 'environment' = rear
@@ -653,19 +587,35 @@
         // MASK MODEL PATHS
         // -----------------------------------
 
-        const maskPaths = {
+        const slug = n => n.toLowerCase().replaceAll(' ', '-');
+        const SANNI = ['Bhuta','Abhuta','Amukku','Vedi','Vatha','Pith','Slesma','Kana','Kora',
+            'Bihiri','Golu','Gini Jala','Jala','Gulma','Demala','Naga','Deva','Maru'];
 
-            gurulu: 'models/gurulu-raksha-mask.glb',
-
-            naga: 'models/naga-raksha-mask.glb',
-
-            mayura: 'models/mayura-raksha-mask.glb',
-
-            gini: 'models/gini-raksha-mask.glb',
-
-            gara: 'models/gara-yaka-mask.glb'
-
+        const SETS = {
+            raksha: { title: 'Raksha Masks', masks: [
+                ['gurulu', 'Gurulu Raksha', '🎭', 'models/gurulu-raksha-mask.glb'],
+                ['naga', 'Naga Raksha', '🐍', 'models/naga-raksha-mask.glb'],
+                ['mayura', 'Mayura Raksha', '🦚', 'models/mayura-raksha-mask.glb'],
+                ['gini', 'Gini Raksha', '🔥', 'models/gini-raksha-mask.glb'],
+                ['gara', 'Gara Yaka', '👹', 'models/gara-yaka-mask.glb']
+            ]},
+            sanniya: { title: 'Daha Ata Sanniya', masks: SANNI.map(n => [
+                slug(n), n + ' Sanniya',
+                'images/' + encodeURIComponent(n + ' Sanniya') + '.jpg',
+                `models/${slug(n)}-sanniya.glb`
+            ])}
         };
+        // these two picture files have no space in their names
+        SETS.sanniya.masks.forEach(m => {
+            if (m[0] === 'deva') m[2] = 'images/DevaSanniya.jpg';
+            if (m[0] === 'maru') m[2] = 'images/MaruSanniya.jpg';
+        });
+
+        const params = new URLSearchParams(location.search);
+        const setId = SETS[params.get('set')] ? params.get('set') : null;
+        const masks = setId ? SETS[setId].masks : [];
+        const iconHtml = icon => icon.startsWith('images/')
+            ? `<img src="${icon}" alt="">` : `<span class="big">${icon}</span>`;
 
 
         // -----------------------------------
@@ -680,9 +630,10 @@
 
         let currentMode = 'single';
 
-        let currentMask = 'gurulu';
+        let currentMask = masks.some(m => m[0] === params.get('mask'))
+            ? params.get('mask') : (params.get('mask') === 'all' ? 'all' : masks[0]?.[0]);
 
-        let maskTemplate = null;
+        const templates = {};
 
         let faceMasks = [];
 
@@ -816,7 +767,7 @@
                         outputFacialTransformationMatrixes: true,
 
                         numFaces:
-                            currentMode === 'single' ? 1 : 5,
+                            currentMode === 'single' ? 1 : 20,
 
                         minFaceDetectionConfidence: 0.5,
 
@@ -834,75 +785,44 @@
         // LOAD MASK MODEL
         // -----------------------------------
 
-        async function loadMask(maskName) {
+        const selected = () => currentMask === 'all'
+            ? masks.map(m => m[0]) : [currentMask];
 
-            statusText.textContent =
-                'Loading selected mask...';
+        async function loadOne(name) {
+            if (templates[name]) return;
+            const gltf = await new GLTFLoader().loadAsync(masks.find(m => m[0] === name)[3]);
+            const model = gltf.scene;
+            const box = new THREE.Box3().setFromObject(model);
+            const size = box.getSize(new THREE.Vector3());
+            model.position.sub(box.getCenter(new THREE.Vector3()));
 
-            const loader = new GLTFLoader();
+            const inner = new THREE.Group();   // width becomes 1
+            inner.add(model);
+            inner.scale.setScalar(1 / (size.x || 1));
+            inner.rotation.y = MASK_FIT[name]?.turn ?? DEFAULT_FIT.turn;
 
-            try {
-
-                const gltf = await loader.loadAsync(
-                    maskPaths[maskName]
-                );
-
-                const model = gltf.scene;
-                const box = new THREE.Box3().setFromObject(model);
-                const center = box.getCenter(new THREE.Vector3());
-                const size = box.getSize(new THREE.Vector3());
-
-                model.position.sub(center);
-
-                const inner = new THREE.Group();   // width becomes 1
-                inner.add(model);
-                inner.scale.setScalar(1 / (size.x || 1));
-                inner.rotation.y = (MASK_FIT[maskName].turn ?? DEFAULT_FIT.turn);
-                const holder = new THREE.Group();
-                holder.add(inner);
-
-                maskTemplate = new THREE.Group();
-                maskTemplate.add(holder);
-
-                // Clear previous masks
-
-                faceMasks.forEach(mask => {
-                    scene.remove(mask);
-                });
-
-                faceMasks = [];
-
-                statusText.textContent =
-                    'Mask loaded successfully.';
-
-            } catch (error) {
-
-                console.error(error);
-
-                statusText.textContent =
-                    'Could not load mask. Check the GLB file path.';
-
-                maskTemplate = null;
-
-            }
-
+            const holder = new THREE.Group();
+            holder.add(inner);
+            const root = new THREE.Group();
+            root.add(holder);
+            root.userData.name = name;
+            templates[name] = root;
         }
 
+        async function loadSelected() {
+            statusText.textContent = 'Loading mask...';
+            const names = selected();
+            const results = await Promise.allSettled(names.map(loadOne));
+            const missing = names.filter((n, i) => results[i].status === 'rejected');
+            statusText.textContent = missing.length
+                ? 'Model not found: ' + missing.join(', ')
+                : 'Mask loaded.';
+            return missing.length < names.length;
+        }
 
-        // -----------------------------------
-        // CREATE MASK FOR EACH FACE
-        // -----------------------------------
-
-        function createFaceMask() {
-
-            if (!maskTemplate) return null;
-
-            const mask = maskTemplate.clone(true);
-
-            scene.add(mask);
-
-            return mask;
-
+        function clearMasks() {
+            faceMasks.forEach(m => m && scene.remove(m));
+            faceMasks = [];
         }
 
 
@@ -914,7 +834,7 @@
 
             if (!mask || !landmarks) return;
 
-            const fit = { ...DEFAULT_FIT, ...MASK_FIT[currentMask] };
+            const fit = { ...DEFAULT_FIT, ...MASK_FIT[mask.userData.name] };
             const aspect = canvasContainer.clientWidth / canvasContainer.clientHeight;
             const mirror = facing === 'user' ? -1 : 1;
 
@@ -978,40 +898,29 @@
                 const faces = results.faceLandmarks || [];
 
 
-                // Create masks when faces appear
+                // left to right, so each person keeps the same mask
+                const order = faces.map((f, i) => i)
+                    .sort((a, b) => faces[a][1].x - faces[b][1].x);
+                const names = selected().filter(n => templates[n]);
 
-                while (faceMasks.length < faces.length) {
+                for (let slot = 0; slot < Math.max(order.length, faceMasks.length); slot++) {
+                    const face = order[slot];
+                    const name = names[slot % names.length];
+                    let mask = faceMasks[slot];
 
-                    const newMask = createFaceMask();
-
-                    if (!newMask) break;
-
-                    faceMasks.push(newMask);
-
-                }
-
-
-                // Update each detected face
-
-                faceMasks.forEach((mask, index) => {
-
-                    if (index < faces.length) {
-
-                        mask.visible = true;
-
-                        updateMask(
-                            mask,
-                            faces[index],
-                            results.facialTransformationMatrixes?.[index]
-                        );
-
-                    } else {
-
-                        mask.visible = false;
-
+                    if (face === undefined || !name) {
+                        if (mask) mask.visible = false;
+                        continue;
                     }
-
-                });
+                    if (!mask || mask.userData.name !== name) {
+                        if (mask) scene.remove(mask);
+                        mask = faceMasks[slot] = templates[name].clone(true);
+                        scene.add(mask);
+                    }
+                    mask.visible = true;
+                    updateMask(mask, faces[face],
+                        results.facialTransformationMatrixes?.[face]);
+                }
 
 
                 statusText.textContent =
@@ -1058,6 +967,8 @@
             if (!video.videoWidth) return;
             document.getElementById('cameraStage').style.aspectRatio =
                 `${video.videoWidth} / ${video.videoHeight}`;
+            document.getElementById('cameraStage').style.maxWidth =
+                `${70 * video.videoWidth / video.videoHeight}vh`;
             if (renderer) resizeRenderer();
         }
 
@@ -1126,12 +1037,7 @@
                     await setupFaceLandmarker();
                 }
 
-                if (!maskTemplate) {
-
-                    await loadMask(currentMask);
-                }
-
-                if (!maskTemplate) {
+                if (!(await loadSelected())) {
 
                     throw new Error(
                         'Mask model could not be loaded.'
@@ -1240,7 +1146,7 @@
 
 
             await faceLandmarker?.setOptions({
-                numFaces: mode === 'single' ? 1 : 5
+                numFaces: mode === 'single' ? 1 : 20
             });
 
         }
@@ -1251,22 +1157,13 @@
         // -----------------------------------
 
         async function changeMask(maskName) {
-
             currentMask = maskName;
-
-            document.querySelectorAll('.mask-option')
-                .forEach(button => {
-
-                    button.classList.toggle(
-                        'active',
-                        button.dataset.mask === maskName
-                    );
-
-                });
-
-
-            await loadMask(maskName);
-
+            history.replaceState(null, '', `?set=${setId}&mask=${maskName}`);
+            document.querySelectorAll('.mask-option').forEach(b =>
+                b.classList.toggle('active', b.dataset.mask === maskName));
+            if (maskName === 'all') await changeMode('multi');
+            clearMasks();
+            await loadSelected();
         }
 
 
@@ -1302,25 +1199,65 @@
         );
 
 
-        document.querySelectorAll('.mask-option')
-            .forEach(button => {
-
-                button.addEventListener('click', () => {
-
-                    changeMask(button.dataset.mask);
-
-                });
-
-            });
-
-
         // -----------------------------------
         // INITIAL SETUP
         // -----------------------------------
 
-        setupThreeJS();
+        function buildList() {
+            const list = document.querySelector('.mask-list');
+            [...masks, ['all', 'All Masks', '🎉']].forEach(([id, name, icon]) => {
+                const b = document.createElement('button');
+                b.className = 'mask-option' + (id === currentMask ? ' active' : '');
+                b.dataset.mask = id;
+                b.innerHTML = `${iconHtml(icon).replace('class="big"', 'class="mask-icon"')}<span class="mask-name">${name}</span>`;
+                b.onclick = () => changeMask(id);
+                list.appendChild(b);
+            });
+        }
 
-        resizeRenderer();
+        // Category page: every mask has its own link and QR code
+        function buildMenu() {
+            const menu = document.getElementById('menu');
+            menu.hidden = false;
+            document.querySelector('.main-container').hidden = true;
+            document.querySelector('.main-container').style.display = 'none';
+
+            for (const [id, set] of Object.entries(SETS)) {
+                menu.insertAdjacentHTML('beforeend', `<h2>${set.title}</h2><div class="cards"></div>`);
+                const grid = menu.lastElementChild;
+                [...set.masks, ['all', 'All Masks', '🎉']].forEach(([mask, name, icon]) => {
+                    const a = document.createElement('a');
+                    a.href = `wes-snap.html?set=${id}&mask=${mask}`;
+                    a.innerHTML = `${iconHtml(icon)}<div>${name}</div>`;
+                    if (window.qrcode) {
+                        const q = qrcode(0, 'M');
+                        q.addData(new URL(a.getAttribute('href'), location.href).href);
+                        q.make();
+                        const n = q.getModuleCount(), c = document.createElement('canvas'), z = 4;
+                        c.width = c.height = (n + 8) * z;
+                        const x = c.getContext('2d');
+                        x.fillStyle = '#fff';
+                        x.fillRect(0, 0, c.width, c.height);
+                        x.fillStyle = '#000';
+                        for (let r = 0; r < n; r++)
+                            for (let k = 0; k < n; k++)
+                                if (q.isDark(r, k)) x.fillRect((k + 4) * z, (r + 4) * z, z, z);
+                        a.appendChild(c);
+                    }
+                    grid.appendChild(a);
+                });
+            }
+        }
+
+        if (setId) {
+            buildList();
+            if (currentMask === 'all') changeMode('multi');
+            setupThreeJS();
+            resizeRenderer();
+            startCamera();   // opened from a card or QR code
+        } else {
+            buildMenu();
+        }
 
     </script>
 
