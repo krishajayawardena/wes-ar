@@ -159,19 +159,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
 <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
 <a class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded" href="index.html">
-<div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
-<span aria-hidden="true" class="material-symbols-outlined text-title-lg">masks</span>
-</div>
+<img alt="WES logo" class="w-10 h-10 rounded object-contain shrink-0" src="images/wes-logo.jpg"/>
 <div class="flex flex-col">
 <span class="font-title text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">WES</span>
 <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">AR Heritage Archive</span>
 </div>
 </a>
 <nav aria-label="Primary categories" class="hidden md:flex items-center gap-gutter-lg">
-<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="index.html">
+<a aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-gutter-xs" href="index.html">
 <span data-design-text-token="label-lg">Home</span>
 </a>
-<a aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-gutter-xs" href="raksha.html">
+<a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="raksha.html">
 <span data-design-text-token="label-lg">Raksha</span>
 </a>
 <a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="kolam.html">
@@ -182,6 +180,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </a>
 <a class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change py-gutter-xs" href="sanni-yakuma.html">
 <span data-design-text-token="label-lg">Sanni Yakuma</span>
+</a>
+<a class="font-label text-label-lg text-light-primary hover:text-light-primary-container transition-colors duration-state-change ease-state-change py-gutter-xs" href="wes-snap.html">
+  <span data-design-text-token="label-lg">WES SNAP</span>
 </a>
 </nav>
 <div class="flex items-center gap-gutter-sm">
@@ -414,6 +415,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" href="kolam.html">Kolam</a>
 <a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" href="ata-paliya.html">Ata Paliya</a>
 <a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" href="sanni-yakuma.html">Sanni Yakuma</a>
+<a class="font-label text-label-sm text-light-primary hover:text-light-primary-container" href="wes-snap.html">WES SNAP</a>
 </div>
 </div>
 </footer>
