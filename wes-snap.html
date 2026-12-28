@@ -385,7 +385,7 @@
 
     <nav>
         <a href="index.html" class="logo">WES</a>
-        <a href="index.html" class="back-link">← Back to WES</a>
+        <span style="display:flex;align-items:center;gap:12px"><div class="logos-row"><img alt="Creative Computing" style="height:36px;width:auto" src="images/CCLogo.jpg"/><img alt="National Museum" style="height:36px;width:auto" src="images/NationalMuseum.jpg"/></div><a href="index.html" class="back-link">← Back to WES</a></span>
     </nav>
 
     <!-- HERO -->
@@ -528,6 +528,7 @@
     </main>
 
     <footer>
+        <div style="display:flex;justify-content:center;gap:16px;margin-bottom:10px"><img alt="" src="images/SLIITOFFICIAL.jpg" style="height:40px;width:auto"><img alt="" src="images/CCLogo.jpg" style="height:40px;width:auto"><img alt="" src="images/NationalMuseum.jpg" style="height:40px;width:auto"></div>
         WES – Preserving Sri Lankan Cultural Heritage Through Technology
     </footer>
 
@@ -553,6 +554,7 @@
         } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
 
         import { savePhoto, showGallery } from './snap-gallery.js';
+        import { addWatermark } from './watermark.js';
 
         // Fine-tune each mask here.
         // scale: mask width / face width. y: up(+)/down(-). z: forward(+).
@@ -599,7 +601,7 @@
             // 'Ginijala',   // add when model is uploaded
             'Pith',
             'Amukku',
-            // 'Abhutha',   // add when model is uploaded
+            'Abhutha',
             // 'Naga',   // add when model is uploaded
             // 'Murthu',   // add when model is uploaded
             'Demala',
@@ -609,10 +611,12 @@
             'Kana',
             'Jala',
             'Bihiri',
-            // 'Vedi',   // add when model is uploaded
+            'Vedi',
             'Maru',
-            // 'Gulma',   // add when model is uploaded
+            'Gulma',
         ];
+        // model file names that differ from the mask name
+        const FILE = {'Abhutha': 'Abhutha', 'Pith': 'pitha'};
 
         const SETS = {
             raksha: { title: 'Raksha Masks', masks: [
@@ -625,7 +629,7 @@
             sanniya: { title: 'Daha Ata Sanniya', masks: SANNI.map(n => [
                 slug(n), n + ' Sanniya',
                 `images/${n}SanniyaMask.jpg`,
-                `models/${n === 'Pith' ? 'pitha' : slug(n)}-sanniya-mask.glb`
+                `models/${FILE[n] || slug(n)}-sanniya-mask.glb`
             ])}
         };
         SETS.raksha.allImage = 'images/AllYakaMask.jpg';
@@ -1005,7 +1009,7 @@
             }
         }
 
-        function takePhoto() {
+        async function takePhoto() {
             const shot = document.createElement('canvas');
             shot.width = video.videoWidth;
             shot.height = video.videoHeight;
@@ -1022,7 +1026,7 @@
             renderer.render(scene, camera);   // must be right before copying
             ctx.drawImage(renderer.domElement, 0, 0, shot.width, shot.height);
 
-            shot.toBlob(async blob => {
+            (await addWatermark(shot)).toBlob(async blob => {
                 try {
                     await savePhoto(blob);
                     statusText.textContent = 'Photo saved to gallery.';
