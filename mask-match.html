@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WES Mask Match</title>
+<title>Wes Jodu – Mask Matching Game</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Faustina:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -15,10 +15,29 @@ h1,h2{font-family:Faustina,serif;color:var(--red);margin:0}
 .top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
 .top a{color:var(--red);text-decoration:none;font-weight:600;font-size:14px}
 .wrap{max-width:900px;margin:0 auto;padding:0 12px 24px;text-align:center}
-.levels{display:grid;gap:12px;margin-top:18px}
+.title{font-size:clamp(38px,9vw,64px);margin-top:6px}
+.tag{margin:4px 0 12px;color:#7b6558;font-size:17px}
+.float{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.float img{width:clamp(48px,12vw,72px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid var(--gold);cursor:pointer;animation:bob 2.4s ease-in-out infinite alternate;background:#fff}
+.float img.spin{animation:spin .7s}
+@keyframes bob{to{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg) scale(1.2)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{background:#fff;border:1px solid #ecd9cc;border-radius:99px;padding:6px 12px;font-size:13px}
+.pick{font-size:22px;margin-top:22px}
+.mini{display:grid;gap:2px;width:84px;margin:0 auto 10px;aspect-ratio:1;grid-template-columns:repeat(var(--n),1fr)}
+.mini i{background:var(--red);border-radius:2px;animation:tw 2.2s infinite}
+@keyframes tw{45%,55%{background:var(--gold);transform:scale(.8)}}
+.diff{display:block;color:var(--gold);letter-spacing:3px;margin:4px 0}
+.bt{display:block;font-size:12px;color:var(--green);min-height:16px;margin-top:6px;font-style:normal}
+.go{display:inline-block;margin-top:10px;background:var(--red);color:#fff;border-radius:99px;padding:6px 18px;font-weight:600;font-size:14px}
+.lv{transform:perspective(600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.lv.chosen{animation:choose .3s forwards}
+@keyframes choose{to{transform:scale(1.08);opacity:0}}
+.levels{display:grid;gap:12px;margin-top:14px}
 @media(min-width:700px){.levels{grid-template-columns:repeat(3,1fr)}}
 .lv{background:#fff;border:2px solid #ecd9cc;border-radius:16px;padding:18px;font:inherit;cursor:pointer;transition:.2s}
-.lv:hover,.lv:focus-visible{transform:translateY(-4px);border-color:var(--red);box-shadow:0 8px 20px #7a0f1822}
+.lv:hover,.lv:focus-visible{border-color:var(--red);box-shadow:0 8px 20px #7a0f1822}
 .lv b{display:block;font:700 22px Faustina,serif;color:var(--red)}
 .lv small{display:block;color:#7b6558;margin-top:6px}
 .hud{display:flex;align-items:center;gap:12px;margin:6px auto 10px;max-width:min(100%,calc(100vh - 150px))}
@@ -35,7 +54,7 @@ h1,h2{font-family:Faustina,serif;color:var(--red);margin:0}
 @keyframes up{to{transform:translateY(-30px);opacity:0}}
 .board{--n:5;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:clamp(3px,1vw,8px);margin:0 auto;width:min(100%,calc(100vh - 150px));aspect-ratio:1}
 .tile{order:0;position:relative;padding:0;border:0;background:none;perspective:600px;cursor:pointer;min-width:0}
-.in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.in{position:absolute;inset:0;transition:transform .3s;transform-style:preserve-3d}
 .tile.flip .in{transform:rotateY(180deg)}
 .f{position:absolute;inset:0;backface-visibility:hidden;border-radius:10%;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .front{background:radial-gradient(circle at 50% 40%,#a8212c,var(--red));border:2px solid var(--gold);color:var(--gold);font-size:clamp(14px,4vw,28px)}
@@ -58,24 +77,27 @@ h1,h2{font-family:Faustina,serif;color:var(--red);margin:0}
 .stars{font-size:38px;letter-spacing:4px}
 .btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:600 15px Poppins;cursor:pointer;margin:6px 4px}
 .btn.alt{background:#ecd9cc;color:var(--red)}
+.rv{margin:0;padding:8px 14px;box-shadow:0 3px 0 #4a0a10}.rv:disabled{opacity:.45;box-shadow:none;cursor:default}
 .conf{position:fixed;top:-30px;font-size:26px;animation:fall 2.5s linear forwards;z-index:6;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="top"><a href="index.html">← Back to WES</a><b style="color:var(--red)">WES Mask Match</b></div>
+<div class="top"><a href="index.html">← Back to WES</a><b id="tn" style="color:var(--red)">Wes Jodu</b><button class="btn rv" id="rev" hidden>👁 Reveal</button></div>
 
 <main class="wrap">
   <section id="menu">
-    <h1>Match the Masks</h1>
-    <p>Flip two tiles at a time and find every matching pair before the clock runs out. Each match teaches you a mask name.</p>
+    <div class="float" id="float"></div>
+    <h1 class="title">Wes Jodu</h1>
+    <p class="tag">Match the masks. Beat the clock.</p>
+    <div class="chips"><span>🎭 Match pairs</span><span>⏱ Clock tile = bonus time</span><span>🔀 Shuffle tile</span><span>👁 One free Reveal</span></div>
+    <h2 class="pick">Choose your challenge</h2>
     <div class="levels">
-      <button class="lv" data-l="b"><b>Beginner</b>5 × 5 · 11 pairs<small>45 seconds · clock +5s</small></button>
-      <button class="lv" data-l="i"><b>Intermediate</b>6 × 6 · 16 pairs<small>60 seconds · clock +10s</small></button>
-      <button class="lv" data-l="a"><b>Advanced</b>8 × 8 · 28 pairs<small>90 seconds · clock +15s</small></button>
+      <button class="lv" data-l="b"><div class="mini" data-n="5"></div><b>Beginner</b><span class="diff">●○○</span>5 × 5 · 11 pairs<small>60 seconds · clock +5s</small><em class="bt"></em><span class="go">Play ▶</span></button>
+      <button class="lv" data-l="i"><div class="mini" data-n="6"></div><b>Intermediate</b><span class="diff">●●○</span>6 × 6 · 16 pairs<small>90 seconds · clock +10s</small><em class="bt"></em><span class="go">Play ▶</span></button>
+      <button class="lv" data-l="a"><div class="mini" data-n="8"></div><b>Advanced</b><span class="diff">●●●</span>8 × 8 · 28 pairs<small>120 seconds · clock +15s</small><em class="bt"></em><span class="go">Play ▶</span></button>
     </div>
-    <p id="best" style="font-size:13px"></p>
   </section>
 
   <section id="game" hidden>
@@ -99,9 +121,9 @@ h1,h2{font-family:Faustina,serif;color:var(--red);margin:0}
 // 5x5, 6x6, 8x8. Extra tiles = shuffle tiles + clock tiles.
 // Advanced has 8 spare tiles after 28 pairs: change shuffle/clock below if you want a different mix.
 const LEVELS = {
-  b:{n:5, pairs:11, shuffle:1, clock:2, time:45, bonus:5,  name:'Beginner'},
-  i:{n:6, pairs:16, shuffle:2, clock:2, time:60, bonus:10, name:'Intermediate'},
-  a:{n:8, pairs:28, shuffle:4, clock:4, time:90, bonus:15, name:'Advanced'}
+  b:{n:5, pairs:11, shuffle:1, clock:2, time:60, bonus:5,  look:3, name:'Beginner'},
+  i:{n:6, pairs:16, shuffle:2, clock:2, time:90, bonus:10, look:4, name:'Intermediate'},
+  a:{n:8, pairs:28, shuffle:4, clock:4, time:120, bonus:15, look:5, name:'Advanced'}
 };
 const MASKS = ['AbhuthaSanniya','AmukkuSanniya','BihiriSanniya','ButhaSanniya','DemalaSanniya','DevaSanniya',
   'GaraYaka','GiniRaksha','GinijalaSanniya','GoluSanniya','GulmaSanniya','GuruluRaksha','JalaSanniya',
@@ -113,12 +135,30 @@ const pretty = n => n.replace(/([a-z])([A-Z])/g, '$1 $2') + ' Mask';
 const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
                 set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
 
-let L, tiles, open, locked, left, end, timer, turns, pairs, level;
+let L, tiles, open, locked, left, end, timer, turns, pairs, level, paused, used;
+
+function buildMenu() {
+  document.querySelectorAll('.mini').forEach(m => {
+    m.style.setProperty('--n', m.dataset.n);
+    for (let i = 0; i < m.dataset.n ** 2; i++) m.insertAdjacentHTML('beforeend', `<i style="animation-delay:${(Math.random() * 2.2).toFixed(2)}s"></i>`);
+  });
+  $('float').innerHTML = shuffle([...MASKS]).slice(0, 6).map((m, i) =>
+    `<img alt="${pretty(m)}" title="${pretty(m)}" src="images/${m}Mask.jpg" style="animation-delay:${i * .25}s">`).join('');
+  $('float').onclick = e => { if (e.target.tagName === 'IMG') { e.target.classList.add('spin'); setTimeout(() => e.target.classList.remove('spin'), 700); } };
+  document.querySelectorAll('.lv').forEach(c => {
+    c.onpointermove = e => { const r = c.getBoundingClientRect();
+      c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 14 + 'deg');
+      c.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 14 + 'deg'); };
+    c.onpointerleave = () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); };
+  });
+}
 
 function showBest() {
-  $('best').textContent = Object.entries(LEVELS).map(([k, v]) => {
-    const b = store.get('wes-mm-' + k); return b ? `${v.name} best: ${b}s left` : '';
-  }).filter(Boolean).join('  ·  ');
+  document.querySelectorAll('.lv').forEach(c => {
+    const v = store.get('wes-mm-' + c.dataset.l);
+    c.querySelector('.bt').textContent = v ? `🏆 Best: ${v}s left` : '';
+    c.classList.remove('chosen');
+  });
 }
 
 async function start(k) {
@@ -145,6 +185,7 @@ async function start(k) {
     el.onclick = () => pick(t);
     board.appendChild(el); return t;
   });
+  paused = false; used = false; $('rev').hidden = false; $('rev').disabled = false; $('rev').textContent = '👁 Reveal';
   open = null; locked = false; end = false; turns = 0; pairs = 0; left = L.time;
   $('turns').textContent = 0; $('pairs').textContent = '0/' + L.pairs; $('toast').textContent = 'Tap a tile — the clock starts on your first flip!';
   draw();
@@ -154,7 +195,7 @@ let last = 0;
 function startClock() {
   last = performance.now();
   timer = setInterval(() => {
-    const now = performance.now(); left -= (now - last) / 1000; last = now;
+    const now = performance.now(); if (paused) { last = now; return; } left -= (now - last) / 1000; last = now;
     if (left <= 0) { left = 0; draw(); finish(false); } else draw();
   }, 100);
 }
@@ -175,7 +216,7 @@ function pick(t) {
   if (locked || end || t.done || t === open) return;
   if (!timer) startClock();
   t.el.classList.add('flip');
-  if (t.s) { locked = true; setTimeout(() => special(t), 650); return; }
+  if (t.s) { locked = true; setTimeout(() => special(t), 400); return; }
   if (!open) { open = t; return; }
   turns++; $('turns').textContent = turns; locked = true;
   const a = open, b = t; open = null;
@@ -185,12 +226,12 @@ function pick(t) {
       pairs++; $('pairs').textContent = pairs + '/' + L.pairs;
       $('toast').textContent = '✓ ' + pretty(a.m);
       locked = false; if (pairs === L.pairs) finish(true);
-    }, 500);
+    }, 300);
   } else {
     setTimeout(() => {
-      [a, b].forEach(x => { x.el.classList.add('shake'); setTimeout(() => x.el.classList.remove('shake', 'flip'), 450); });
-      $('toast').textContent = ''; setTimeout(() => locked = false, 450);
-    }, 800);
+      [a, b].forEach(x => { x.el.classList.add('shake'); setTimeout(() => x.el.classList.remove('shake', 'flip'), 300); });
+      $('toast').textContent = ''; setTimeout(() => locked = false, 200);
+    }, 600);
   }
 }
 
@@ -221,11 +262,26 @@ function finish(win) {
   }, win ? 700 : 300);
 }
 
-function toMenu() { clearInterval(timer); timer = 0; $('ov').hidden = true; $('game').hidden = true; $('menu').hidden = false; showBest(); }
-document.querySelectorAll('.lv').forEach(b => b.onclick = () => start(b.dataset.l));
+function reveal() {
+  if (used || locked || end || !tiles) return;
+  used = true; locked = paused = true;
+  const rv = $('rev'); rv.disabled = true; rv.textContent = '👁 Used';
+  const live = tiles.filter(x => !x.done);
+  live.forEach(x => x.el.classList.add('flip'));
+  let sec = L.look; $('toast').textContent = `👁 Memorise! ${sec}…`;
+  const iv = setInterval(() => { if (--sec > 0) $('toast').textContent = `👁 Memorise! ${sec}…`; }, 1000);
+  setTimeout(() => {
+    clearInterval(iv); live.forEach(x => { if (x !== open) x.el.classList.remove('flip'); });
+    $('toast').textContent = 'Go! The clock is running again.'; paused = locked = false;
+  }, L.look * 1000);
+}
+
+function toMenu() { clearInterval(timer); timer = 0; $('rev').hidden = true; $('ov').hidden = true; $('game').hidden = true; $('menu').hidden = false; showBest(); }
+document.querySelectorAll('.lv').forEach(b => b.onclick = () => { b.classList.add('chosen'); setTimeout(() => start(b.dataset.l), 280); });
+$('rev').onclick = reveal;
 $('again').onclick = () => { timer = 0; start(level); };
 $('menuBtn').onclick = $('quit').onclick = toMenu;
-showBest();
+buildMenu(); showBest();
 </script>
 </body>
 </html>
