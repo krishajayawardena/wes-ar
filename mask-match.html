@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WES Mask Match</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Faustina:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#7A0F18;--cream:#FFF6EE;--gold:#E0A32E;--green:#2E8B57;--ink:#2a1a14}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--cream);color:var(--ink);font-family:Poppins,sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2{font-family:Faustina,serif;color:var(--red);margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
+.top a{color:var(--red);text-decoration:none;font-weight:600;font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:0 12px 24px;text-align:center}
+.levels{display:grid;gap:12px;margin-top:18px}
+@media(min-width:700px){.levels{grid-template-columns:repeat(3,1fr)}}
+.lv{background:#fff;border:2px solid #ecd9cc;border-radius:16px;padding:18px;font:inherit;cursor:pointer;transition:.2s}
+.lv:hover,.lv:focus-visible{transform:translateY(-4px);border-color:var(--red);box-shadow:0 8px 20px #7a0f1822}
+.lv b{display:block;font:700 22px Faustina,serif;color:var(--red)}
+.lv small{display:block;color:#7b6558;margin-top:6px}
+.hud{display:flex;align-items:center;gap:12px;margin:6px auto 10px;max-width:min(100%,calc(100vh - 150px))}
+.time{flex:1;text-align:left}
+.num{font:700 30px Faustina,serif;color:var(--red);position:relative;display:inline-block;transition:.2s}
+.bar{height:14px;background:#ecd9cc;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:9px}
+.low .num{color:#d11;animation:pulse .5s infinite alternate}
+.low .bar i{background:#d11}
+.stat{font-size:13px;color:#7b6558;white-space:nowrap}
+.stat b{display:block;font-size:18px;color:var(--ink)}
+@keyframes pulse{to{transform:scale(1.18)}}
+.pop{position:absolute;left:100%;top:-6px;margin-left:6px;font:700 20px Poppins;color:var(--green);animation:up 1.1s forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-30px);opacity:0}}
+.board{--n:5;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:clamp(3px,1vw,8px);margin:0 auto;width:min(100%,calc(100vh - 150px));aspect-ratio:1}
+.tile{order:0;position:relative;padding:0;border:0;background:none;perspective:600px;cursor:pointer;min-width:0}
+.in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.tile.flip .in{transform:rotateY(180deg)}
+.f{position:absolute;inset:0;backface-visibility:hidden;border-radius:10%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.front{background:radial-gradient(circle at 50% 40%,#a8212c,var(--red));border:2px solid var(--gold);color:var(--gold);font-size:clamp(14px,4vw,28px)}
+.front img{width:70%;height:70%;object-fit:contain}
+.back{transform:rotateY(180deg);background:#fff;border:2px solid var(--gold)}
+.back img{width:100%;height:100%;object-fit:cover}
+.sp .back{flex-direction:column;font-size:clamp(16px,5vw,34px);background:#fff3d6}
+.sp .back small{font:700 clamp(8px,2vw,13px) Poppins}
+.tile:hover:not(.flip):not(.done) .in{transform:translateY(-3px) scale(1.04)}
+.done{pointer-events:none}
+.done .in{transform:rotateY(180deg) scale(.92);opacity:.45;transition:.5s}
+.ok .back{box-shadow:0 0 0 3px var(--green),0 0 18px var(--green)}
+.shake{animation:sh .5s}
+@keyframes sh{25%{transform:translateX(-4px) rotate(-3deg)}75%{transform:translateX(4px) rotate(3deg)}}
+.toast{height:28px;margin-top:10px;font-weight:600;color:var(--green);transition:.3s}
+.ov{position:fixed;inset:0;background:#2a1a14cc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.ov[hidden]{display:none}
+.card{background:var(--cream);border-radius:20px;padding:26px;max-width:380px;width:100%;text-align:center}
+.card p{color:#5b463b}
+.stars{font-size:38px;letter-spacing:4px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:600 15px Poppins;cursor:pointer;margin:6px 4px}
+.btn.alt{background:#ecd9cc;color:var(--red)}
+.conf{position:fixed;top:-30px;font-size:26px;animation:fall 2.5s linear forwards;z-index:6;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">← Back to WES</a><b style="color:var(--red)">WES Mask Match</b></div>
+
+<main class="wrap">
+  <section id="menu">
+    <h1>Match the Masks</h1>
+    <p>Flip two tiles at a time and find every matching pair before the clock runs out. Each match teaches you a mask name.</p>
+    <div class="levels">
+      <button class="lv" data-l="b"><b>Beginner</b>5 × 5 · 11 pairs<small>45 seconds · clock +5s</small></button>
+      <button class="lv" data-l="i"><b>Intermediate</b>6 × 6 · 16 pairs<small>60 seconds · clock +10s</small></button>
+      <button class="lv" data-l="a"><b>Advanced</b>8 × 8 · 28 pairs<small>90 seconds · clock +15s</small></button>
+    </div>
+    <p id="best" style="font-size:13px"></p>
+  </section>
+
+  <section id="game" hidden>
+    <div class="hud" id="hud">
+      <div class="time"><span class="num" id="num">0:45</span><div class="bar"><i id="fill"></i></div></div>
+      <div class="stat"><b id="turns">0</b>turns</div>
+      <div class="stat"><b id="pairs">0</b>pairs</div>
+    </div>
+    <div class="board" id="board" aria-label="Mask matching board"></div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <button class="btn alt" id="quit">Change level</button>
+  </section>
+</main>
+
+<div class="ov" id="ov" hidden><div class="card">
+  <div class="stars" id="stars"></div><h2 id="ovT"></h2><p id="ovP"></p>
+  <button class="btn" id="again">Play again</button><button class="btn alt" id="menuBtn">Levels</button>
+</div></div>
+
+<script>
+// 5x5, 6x6, 8x8. Extra tiles = shuffle tiles + clock tiles.
+// Advanced has 8 spare tiles after 28 pairs: change shuffle/clock below if you want a different mix.
+const LEVELS = {
+  b:{n:5, pairs:11, shuffle:1, clock:2, time:45, bonus:5,  name:'Beginner'},
+  i:{n:6, pairs:16, shuffle:2, clock:2, time:60, bonus:10, name:'Intermediate'},
+  a:{n:8, pairs:28, shuffle:4, clock:4, time:90, bonus:15, name:'Advanced'}
+};
+const MASKS = ['AbhuthaSanniya','AmukkuSanniya','BihiriSanniya','ButhaSanniya','DemalaSanniya','DevaSanniya',
+  'GaraYaka','GiniRaksha','GinijalaSanniya','GoluSanniya','GulmaSanniya','GuruluRaksha','JalaSanniya',
+  'KanaSanniya','KoraSanniya','MaruSanniya','MayuraRaksha','MurthuSanniya','NagaRaksha','NagaSanniya',
+  'PithSanniya','VathaSanniya','VediSanniya'];
+const $ = id => document.getElementById(id);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pretty = n => n.replace(/([a-z])([A-Z])/g, '$1 $2') + ' Mask';
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+                set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+
+let L, tiles, open, locked, left, end, timer, turns, pairs, level;
+
+function showBest() {
+  $('best').textContent = Object.entries(LEVELS).map(([k, v]) => {
+    const b = store.get('wes-mm-' + k); return b ? `${v.name} best: ${b}s left` : '';
+  }).filter(Boolean).join('  ·  ');
+}
+
+async function start(k) {
+  level = k; L = LEVELS[k];
+  $('menu').hidden = true; $('game').hidden = false; $('ov').hidden = true;
+  clearInterval(timer); timer = 0;
+  const imgs = [];
+  while (imgs.length < L.pairs) imgs.push(...shuffle([...MASKS]));   // repeats only if there are fewer masks than pairs
+  const set = imgs.slice(0, L.pairs);
+  const items = [...set, ...set].map(m => ({ m }));
+  for (let i = 0; i < L.shuffle; i++) items.push({ s: 'shuffle' });
+  for (let i = 0; i < L.clock; i++) items.push({ s: 'clock' });
+  shuffle(items);
+
+  const board = $('board'); board.innerHTML = ''; board.style.setProperty('--n', L.n);
+  tiles = items.map((it, pos) => {
+    const el = document.createElement('button');
+    el.className = 'tile' + (it.s ? ' sp' : ''); el.style.order = pos;
+    el.setAttribute('aria-label', 'Hidden tile');
+    el.innerHTML = '<div class="in"><div class="f front"><img alt="" src="images/wes-logo.jpg" onerror="this.replaceWith(\'✦\')"></div><div class="f back">' +
+      (it.m ? `<img alt="${pretty(it.m)}" src="images/${it.m}Mask.jpg">`
+            : it.s === 'clock' ? `⏱<small>+${L.bonus}s</small>` : '🔀<small>SHUFFLE</small>') + '</div></div>';
+    const t = { el, pos, ...it, done: false };
+    el.onclick = () => pick(t);
+    board.appendChild(el); return t;
+  });
+  open = null; locked = false; end = false; turns = 0; pairs = 0; left = L.time;
+  $('turns').textContent = 0; $('pairs').textContent = '0/' + L.pairs; $('toast').textContent = 'Tap a tile — the clock starts on your first flip!';
+  draw();
+}
+
+let last = 0;
+function startClock() {
+  last = performance.now();
+  timer = setInterval(() => {
+    const now = performance.now(); left -= (now - last) / 1000; last = now;
+    if (left <= 0) { left = 0; draw(); finish(false); } else draw();
+  }, 100);
+}
+
+function draw() {
+  const s = Math.ceil(left);
+  $('num').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  $('fill').style.width = Math.min(100, left / L.time * 100) + '%';
+  $('hud').classList.toggle('low', left <= 10 && !end);
+}
+
+function pop(txt) {
+  const p = document.createElement('span'); p.className = 'pop'; p.textContent = txt;
+  $('num').appendChild(p); setTimeout(() => p.remove(), 1100);
+}
+
+function pick(t) {
+  if (locked || end || t.done || t === open) return;
+  if (!timer) startClock();
+  t.el.classList.add('flip');
+  if (t.s) { locked = true; setTimeout(() => special(t), 650); return; }
+  if (!open) { open = t; return; }
+  turns++; $('turns').textContent = turns; locked = true;
+  const a = open, b = t; open = null;
+  if (a.m === b.m) {
+    setTimeout(() => {
+      [a, b].forEach(x => { x.done = true; x.el.classList.add('done', 'ok'); });
+      pairs++; $('pairs').textContent = pairs + '/' + L.pairs;
+      $('toast').textContent = '✓ ' + pretty(a.m);
+      locked = false; if (pairs === L.pairs) finish(true);
+    }, 500);
+  } else {
+    setTimeout(() => {
+      [a, b].forEach(x => { x.el.classList.add('shake'); setTimeout(() => x.el.classList.remove('shake', 'flip'), 450); });
+      $('toast').textContent = ''; setTimeout(() => locked = false, 450);
+    }, 800);
+  }
+}
+
+function special(t) {
+  t.done = true; t.el.classList.add('done');
+  if (t.s === 'clock') {
+    left += L.bonus; pop('+' + L.bonus + 's'); $('toast').textContent = '⏱ Bonus time!'; draw();
+  } else {
+    $('toast').textContent = '🔀 Board shuffled!';
+    if (open) { open.el.classList.remove('flip'); open = null; }
+    const live = tiles.filter(x => !x.done), spots = shuffle(live.map(x => x.el.style.order));
+    live.forEach((x, i) => { x.el.style.order = spots[i]; x.el.classList.add('shake'); setTimeout(() => x.el.classList.remove('shake'), 500); });
+  }
+  locked = false;
+}
+
+function finish(win) {
+  end = true; clearInterval(timer); timer = 0; locked = true; draw();
+  const ratio = left / L.time;
+  setTimeout(() => {
+    $('stars').textContent = win ? '★'.repeat(ratio > .5 ? 3 : ratio > .25 ? 2 : 1) + '☆'.repeat(ratio > .5 ? 0 : ratio > .25 ? 1 : 2) : '⏳';
+    $('ovT').textContent = win ? 'You matched them all!' : 'Time’s up!';
+    let msg = win ? `${turns} turns, ${Math.round(left)} seconds to spare.` : `You found ${pairs} of ${L.pairs} pairs.`;
+    if (win) { const b = +store.get('wes-mm-' + level) || 0; if (left > b) { store.set('wes-mm-' + level, Math.round(left)); if (b) msg += ' New best!'; } }
+    $('ovP').textContent = msg; $('ov').hidden = false;
+    if (win) for (let i = 0; i < 30; i++) { const c = document.createElement('span'); c.className = 'conf'; c.textContent = ['🎭', '✨', '🎉'][i % 3];
+      c.style.left = Math.random() * 100 + 'vw'; c.style.animationDelay = Math.random() + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 3800); }
+  }, win ? 700 : 300);
+}
+
+function toMenu() { clearInterval(timer); timer = 0; $('ov').hidden = true; $('game').hidden = true; $('menu').hidden = false; showBest(); }
+document.querySelectorAll('.lv').forEach(b => b.onclick = () => start(b.dataset.l));
+$('again').onclick = () => { timer = 0; start(level); };
+$('menuBtn').onclick = $('quit').onclick = toMenu;
+showBest();
+</script>
+</body>
+</html>
