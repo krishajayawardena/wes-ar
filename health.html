@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WES health check</title>
+<style>body{font:16px system-ui;max-width:640px;margin:20px auto;padding:0 14px}li{margin:8px 0}b{display:inline-block;width:1.6em}small{color:#666}</style></head><body>
+<h1>WES health check</h1><p id="env"></p><ol id="out"></ol>
+<script>
+const B='https://cdn.jsdelivr.net/npm/';
+const tests=[
+ ['Character data (this site)','characters.json'],
+ ['Raksha model (this site)','models/naga-raksha.glb'],
+ ['Sanniya mask model (this site)','models/maru-sanniya-mask.glb'],
+ ['3D library (jsDelivr)',B+'three@0.160.0/build/three.module.js','x'],
+ ['Draco decoder (jsDelivr)',B+'three@0.170.0/examples/jsm/libs/draco/gltf/draco_decoder.wasm','x'],
+ ['Face tracking library (jsDelivr)',B+'@mediapipe/tasks-vision@0.10.14/wasm/vision_wasm_internal.wasm','x'],
+ ['Face tracking model (Google)','https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task','x'],
+ ['3D viewer (Google)','https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js','x'],
+ ['Page styling (Tailwind)','https://cdn.tailwindcss.com/','x']];
+const out=document.getElementById('out');
+document.getElementById('env').textContent=`Address: ${location.protocol}//${location.host} | secure: ${isSecureContext} | camera API: ${!!navigator.mediaDevices}`+(location.protocol==='file:'?'  -> OPEN THE SITE FROM ITS https ADDRESS, NOT A FILE':'');
+for(const [n,u,x] of tests){const li=document.createElement('li');li.innerHTML='<b>…</b>'+n;out.appendChild(li);const t=performance.now();
+ fetch(u,x?{mode:'no-cors',cache:'no-store'}:{method:'HEAD',cache:'no-store'}).then(r=>{const ok=x||r.ok;li.innerHTML=`<b>${ok?'✅':'❌'}</b>${n} <small>${ok?Math.round(performance.now()-t)+' ms':'HTTP '+r.status}</small>`})
+ .catch(e=>li.innerHTML=`<b>❌</b>${n} <small>blocked or offline (${e.message})</small>`);}
+</script></body></html>
