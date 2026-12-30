@@ -54,7 +54,7 @@ h1,h2{font-family:Faustina,serif;color:var(--red);margin:0}
 @keyframes up{to{transform:translateY(-30px);opacity:0}}
 .board{--n:5;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:clamp(3px,1vw,8px);margin:0 auto;width:min(100%,calc(100vh - 150px));aspect-ratio:1}
 .tile{order:0;position:relative;padding:0;border:0;background:none;perspective:600px;cursor:pointer;min-width:0}
-.in{position:absolute;inset:0;transition:transform .3s;transform-style:preserve-3d}
+.in{position:absolute;inset:0;transition:transform .18s;transform-style:preserve-3d}
 .tile.flip .in{transform:rotateY(180deg)}
 .f{position:absolute;inset:0;backface-visibility:hidden;border-radius:10%;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .front{background:radial-gradient(circle at 50% 40%,#a8212c,var(--red));border:2px solid var(--gold);color:var(--gold);font-size:clamp(14px,4vw,28px)}
@@ -226,12 +226,12 @@ function pick(t) {
       pairs++; $('pairs').textContent = pairs + '/' + L.pairs;
       $('toast').textContent = '✓ ' + pretty(a.m);
       locked = false; if (pairs === L.pairs) finish(true);
-    }, 300);
+    }, 200);
   } else {
     setTimeout(() => {
-      [a, b].forEach(x => { x.el.classList.add('shake'); setTimeout(() => x.el.classList.remove('shake', 'flip'), 300); });
-      $('toast').textContent = ''; setTimeout(() => locked = false, 200);
-    }, 600);
+      [a, b].forEach(x => x.el.classList.remove('flip'));
+      $('toast').textContent = ''; locked = false;
+    }, 320);
   }
 }
 

@@ -835,13 +835,35 @@
 
         async function loadSelected() {
             statusText.textContent = 'Loading mask...';
-            const names = selected();
-            const results = await Promise.allSettled(names.map(loadOne));
-            const missing = names.filter((n, i) => results[i].status === 'rejected');
-            statusText.textContent = missing.length
-                ? 'Model not found: ' + missing.join(', ')
-                : 'Mask loaded.';
-            return missing.length < names.length;
+            const names = selected(), queue = [...names], failed = [];
+            let done = 0;
+
+            // 3 downloads at a time keeps phones from running out of memory
+            const worker = async () => {
+                while (queue.length) {
+                    const n = queue.shift();
+                    try {
+                        await loadOne(n);
+                        done++;
+                        if (names.length > 1) statusText.textContent = `Loaded ${done}/${names.length} masks...`;
+                    } catch (e) { console.error('Mask failed:', n, e); failed.push(n); }
+                }
+            };
+            const all = Promise.all([worker(), worker(), worker()]);
+
+            if (names.length === 1) {
+                await all;
+                statusText.textContent = failed.length ? 'Model not found: ' + failed[0] : 'Mask loaded.';
+                return !failed.length;
+            }
+            // several masks: begin as soon as the first one is ready
+            await new Promise(res => {
+                const t = setInterval(() => {
+                    if (done > 0 || failed.length === names.length) { clearInterval(t); res(); }
+                }, 100);
+            });
+            all.then(() => { if (failed.length) statusText.textContent = 'Some masks could not load: ' + failed.join(', '); });
+            return done > 0;
         }
 
         function clearMasks() {

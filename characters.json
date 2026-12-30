@@ -91,11 +91,39 @@
     "anchor": "salu-paliya"
   },
   "kalu-kumara-suniyam-yakshaniya": {
-    "name": "Kalu Kumara",
-    "description": "A spirit apparition of the Ata Paliya healing ritual.",
+    "name": "Kalu Kumara / Suniyam Yakshaniya",
+    "description": "Depicts specific spirit manifestations—such as Suniyam Yakshaniya appearing in three stages (a beautiful maiden, a pregnant woman, and a mother carrying a child), alongside Kalu Yaka, Vatha Kumara, and Kalu Kumara.",
     "category": "ata-paliya.html",
     "model": "models/kalu-kumara-paliya.glb",
     "anchor": "kalu-kumara-paliya"
+  },
+  "bhuta-sanniya": {
+    "name": "Butha Sanniya",
+    "description": "Mental derangement, listlessness, and spirit possession.",
+    "category": "sanni-yakuma.html",
+    "model": "models/butha-sanniya.glb",
+    "anchor": "sanni-12"
+  },
+  "kana-sanniya": {
+    "name": "Kana Sanniya",
+    "description": "Blindness and severe eye diseases.",
+    "category": "sanni-yakuma.html",
+    "model": "models/kana-sanniya.glb",
+    "anchor": "sanni-13"
+  },
+  "kora-sanniya": {
+    "name": "Kora Sanniya",
+    "description": "Lameness and paralysis of the legs.",
+    "category": "sanni-yakuma.html",
+    "model": "models/kora-sanniya.glb",
+    "anchor": "sanni-10"
+  },
+  "demala-sanniya": {
+    "name": "Demala Sanniya",
+    "description": "Delirium, nightmares, and speaking unintelligible languages.",
+    "category": "sanni-yakuma.html",
+    "model": "models/demala-sanniya.glb",
+    "anchor": "sanni-09"
   },
   "deva-sanniya": {
     "name": "Deva Sanniya",
