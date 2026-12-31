@@ -13,6 +13,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Faustina:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Three.js import map -->
+    <script>
+    window.addEventListener('error', e => {
+        const u = (e.target && (e.target.src || e.target.href)) || '';
+        const box = document.getElementById('status');
+        if (u && box) box.textContent = 'Could not download: ' + u.split('/').slice(0, 3).join('/') + ' - check internet, VPN or ad-blocker, then reload.';
+    }, true);
+    </script>
     <script type="importmap">
     {
         "imports": {
