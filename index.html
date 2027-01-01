@@ -154,7 +154,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
 <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
 <a class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded" href="index.html">
-<img alt="WES logo" class="w-10 h-10 rounded object-contain shrink-0" src="images/wes-logo.jpg"/>
+<img alt="WES logo" class="w-10 h-10 rounded object-contain shrink-0" src="images/wes-logo.jpg" onerror="this.outerHTML='<b style=&quot;color:#7A0F18;font-family:serif&quot;>WES</b>'"/>
 <div class="flex flex-col">
 <span class="font-title text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">WES</span>
 <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">AR Heritage Archive</span>
@@ -361,7 +361,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <section class="bg-light-surface-container-low border-t border-light-outline-variant py-section" id="about">
 <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
 <div class="flex flex-col items-center text-center gap-gutter-md">
-<img alt="WES AR group logo" class="w-32 h-32 object-contain" src="images/wes-logo.jpg"/>
+<img alt="WES AR group logo" class="w-32 h-32 object-contain" src="images/wes-logo.jpg" onerror="this.outerHTML='<b style=&quot;color:#7A0F18;font-family:serif&quot;>WES</b>'"/>
 <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">About Us</h2>
 <p class="font-body text-body-lg text-light-on-surface-variant max-w-3xl">WES AR is a web-based augmented reality archive that brings Sri Lankan ritual masks and apparition characters to life. Scan a QR code on any Android or Apple phone, with no app to install, to view a traditional character in 3D beside you and take a photograph, or try a mask on your own face with WES SNAP. The project was developed by Creative Computing undergraduates at SLIIT to protect cultural heritage and make it easier for everyone to explore.</p>
 </div>
@@ -396,4 +396,4 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </div>
 </footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script><script src="gallery.js"></script></body></html>
+<script src="qrcode.min.js"></script><script src="gallery.js"></script><script src="i18n.js" defer></script></body></html>
