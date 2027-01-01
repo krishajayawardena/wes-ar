@@ -20,6 +20,9 @@
         if (u && box) box.textContent = 'Could not download: ' + u.split('/').slice(0, 3).join('/') + ' - check internet, VPN or ad-blocker, then reload.';
     }, true);
     </script>
+    <script src="masks-data.js"></script>
+    <script src="qrcode.min.js"></script>
+    <script src="snap-menu.js" defer></script>
     <script type="importmap">
     {
         "imports": {
@@ -384,6 +387,31 @@
   .hero{padding:20px 12px!important}
 }
 </style>
+<style>
+#menu{max-width:1300px;margin:0 auto;padding:0 14px 20px;text-align:center}
+.tiles{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.tl{width:min(300px,80vw);background:#fff;border:2px solid #ecd9cc;border-radius:16px;padding:14px;text-decoration:none}
+.tl img.cover{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.tl .lb{display:block;color:#c00;font:600 18px Poppins,sans-serif;margin:10px 0}
+.tl canvas,.sc canvas{width:150px;max-width:70%;height:auto;margin:0 auto;display:block}
+.snapgrid{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);margin-top:10px}
+.sc{background:#fff;border:2px solid #ecd9cc;border-radius:12px;padding:8px;display:flex;flex-direction:column;min-height:0;min-width:0}
+.sc a.im{flex:1;min-height:0;display:block}
+.sc img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.sc .nm{font:600 13px Poppins,sans-serif;color:#7A0F18;margin:6px 0 4px}
+.sc .q{flex:0 0 auto;display:flex;justify-content:center}
+.catname{font:700 24px Faustina,serif;color:#7A0F18;margin:4px 0 8px}
+@media(min-width:700px){
+  .tl img.cover{aspect-ratio:auto;height:clamp(100px,17vh,300px)}
+  .tl canvas{width:auto;height:96px}
+  .tiles{gap:28px}
+  .snapgrid{grid-auto-rows:1fr}
+  .sc img{aspect-ratio:auto}
+  .sc .q{flex:0 0 34%;min-height:0}
+  .sc .q canvas{height:100%;width:auto;max-width:100%}
+  .sc .nm{font-size:clamp(10px,1.1vw,14px)}
+}
+</style>
 </head>
 
 <body>
@@ -542,7 +570,7 @@
 
     <!-- JAVASCRIPT -->
 
-    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    
     <script type="module">
 
         import * as THREE from 'three';
@@ -605,12 +633,12 @@
         const SANNI = [
             'Deva',
             'Vatha',
-            // 'Ginijala',   // add when model is uploaded
+            'Ginijala',
             'Pith',
             'Amukku',
             'Abhutha',
-            // 'Naga',   // add when model is uploaded
-            // 'Murthu',   // add when model is uploaded
+            'Naga',
+            'Murthu',
             'Demala',
             'Kora',
             'Golu',
@@ -1268,51 +1296,26 @@
             });
         }
 
-        // Category page: every mask has its own link and QR code
-        function buildMenu() {
-            const menu = document.getElementById('menu');
-            menu.hidden = false;
-            document.querySelector('.main-container').hidden = true;
-            document.querySelector('.main-container').style.display = 'none';
-
-            for (const [id, set] of Object.entries(SETS)) {
-                menu.insertAdjacentHTML('beforeend', `<h2>${set.title}</h2><div class="cards"></div>`);
-                const grid = menu.lastElementChild;
-                [...set.masks, ['all', 'All Masks', set.allImage]].forEach(([mask, name, icon]) => {
-                    const a = document.createElement('a');
-                    a.href = `wes-snap.html?set=${id}&mask=${mask}`;
-                    a.innerHTML = `${iconHtml(icon)}<div>${name}</div>`;
-                    if (window.qrcode) {
-                        const q = qrcode(0, 'M');
-                        q.addData(new URL(a.getAttribute('href'), location.href).href);
-                        q.make();
-                        const n = q.getModuleCount(), c = document.createElement('canvas'), z = 4;
-                        c.width = c.height = (n + 8) * z;
-                        const x = c.getContext('2d');
-                        x.fillStyle = '#fff';
-                        x.fillRect(0, 0, c.width, c.height);
-                        x.fillStyle = '#000';
-                        for (let r = 0; r < n; r++)
-                            for (let k = 0; k < n; k++)
-                                if (q.isDark(r, k)) x.fillRect((k + 4) * z, (r + 4) * z, z, z);
-                        a.appendChild(c);
-                    }
-                    grid.appendChild(a);
-                });
-            }
+        // Only offer masks whose model file has been uploaded
+        async function keepAvailable() {
+            const head = async u => { try { return (await fetch(u, { method: 'HEAD' })).ok; } catch (e) { return false; } };
+            const ok = await Promise.all(masks.map(m => head(m[3])));
+            const keep = masks.filter((m, i) => ok[i]);
+            masks.splice(0, masks.length, ...keep);
+            if (currentMask !== 'all' && !masks.some(m => m[0] === currentMask)) currentMask = masks[0]?.[0];
         }
 
-        if (setId) {
+        // Menus are built by snap-menu.js. This module only runs the camera.
+        if (setId && params.has('mask')) {
+            await keepAvailable();
             buildList();
             if (currentMask === 'all') changeMode('multi');
             setupThreeJS();
             resizeRenderer();
             startCamera();   // opened from a card or QR code
-        } else {
-            buildMenu();
         }
 
     </script>
 
-</body>
+<script src="i18n.js" defer></script></body>
 </html>
