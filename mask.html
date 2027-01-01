@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mask — WES AR Mask Archive</title>
+<link href="https://fonts.googleapis.com/css2?family=Faustina:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#7A0F18;--cream:#FFF6EE;--line:#ecd9cc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:#2a1a14;font-family:Poppins,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
+header a{color:var(--red);font-weight:600;text-decoration:none}
+.logos{display:flex;gap:10px}.logos img{height:34px;width:auto}
+main{max-width:1000px;margin:0 auto;padding:18px 14px 40px}
+h1,h2{font-family:Faustina,serif;color:var(--red);margin:0}
+h1{font-size:clamp(28px,6vw,44px)}
+.tag{color:#7b6558;margin:4px 0 16px}
+.top{display:grid;gap:18px}
+@media(min-width:760px){.top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.pic{width:100%;border-radius:18px;border:3px solid #E0A32E;background:#fff;aspect-ratio:1;object-fit:cover;display:block}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.box h2{font-size:22px;margin-bottom:6px}
+.qrs{display:grid;gap:14px;margin-top:18px}
+@media(min-width:620px){.qrs{grid-template-columns:1fr 1fr}}
+.qr{text-align:center}
+.qr canvas{width:min(210px,70%);height:auto}
+.btn{display:inline-block;background:var(--red);color:#fff;border-radius:12px;padding:10px 18px;text-decoration:none;font-weight:600;margin-top:8px}
+.note{color:#7b6558;font-size:14px}
+[hidden]{display:none!important}
+</style>
+<script src="masks-data.js"></script>
+<script src="characters-data.js"></script>
+<script src="qrcode.min.js"></script>
+</head>
+<body>
+<header>
+  <a id="back" href="wes-snap.html">← All masks</a>
+  <div class="logos"><img alt="Creative Computing" src="images/CCLogo.jpg"><img alt="National Museum" src="images/NationalMuseum.jpg"></div>
+</header>
+<main>
+  <h1 id="nm">Mask</h1>
+  <p class="tag" id="cat"></p>
+  <div class="top">
+    <img class="pic" id="im" alt="">
+    <div class="box">
+      <h2>Details</h2>
+      <p id="desc"></p>
+      <p class="note" id="tradition"></p>
+    </div>
+  </div>
+  <div class="qrs">
+    <div class="box qr" id="snapBox" hidden>
+      <h2>WES SNAP</h2>
+      <p class="note">Scan to wear this mask with your camera.</p>
+      <div id="snapQr"></div>
+      <a class="btn" id="snapGo" href="#">Try on this mask</a>
+    </div>
+    <div class="box qr" id="arBox" hidden>
+      <h2>WES AR</h2>
+      <p class="note">Scan to see the 3D character.</p>
+      <div id="arQr"></div>
+      <a class="btn" id="arGo" href="#">View character in AR</a>
+    </div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const p = new URLSearchParams(location.search);
+const m = (window.WES_MASKS || []).find(x => x.set === p.get('set') && x.id === p.get('mask'));
+
+function qr(box, url) {
+  const q = qrcode(0, 'M'); q.addData(new URL(url, location.href).href); q.make();
+  const n = q.getModuleCount(), z = 4, c = document.createElement('canvas');
+  c.width = c.height = (n + 8) * z;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect((k + 4) * z, (r + 4) * z, z, z);
+  $(box).replaceChildren(c);
+}
+const exists = async u => { try { return (await fetch(u, { method: 'HEAD' })).ok; } catch (e) { return false; } };
+
+(async () => {
+  if (!m) { $('nm').textContent = 'Mask not found'; $('desc').innerHTML = '<a class="btn" href="wes-snap.html">Back to masks</a>'; return; }
+  document.title = m.name + ' Mask — WES AR Mask Archive';
+  $('nm').textContent = m.name + ' Mask';
+  $('cat').textContent = m.set === 'raksha' ? 'Raksha Masks' : 'Daha-Ata Sanniya';
+  $('im').src = m.img; $('im').alt = m.name;
+  $('desc').textContent = m.desc;
+  $('tradition').textContent = m.set === 'raksha'
+    ? 'A traditional Sri Lankan Raksha mask, used in ritual and folk dance to protect and purify.'
+    : 'One of the eighteen Sanni masks of the Daha-Ata Sanniya healing ritual, each personifying an ailment.';
+  $('back').href = 'wes-snap.html?set=' + m.set;
+
+  // WES SNAP QR, only when the mask model has been uploaded
+  if (await exists(m.snap)) {
+    const u = `wes-snap.html?set=${m.set}&mask=${m.id}`;
+    qr('snapQr', u); $('snapGo').href = u; $('snapBox').hidden = false;
+  }
+  // WES AR QR, only when the character model has been uploaded
+  const ch = (window.WES_CHARACTERS || {})[m.char];
+  if (ch && await exists(ch.model)) {
+    const u = 'character.html?id=' + encodeURIComponent(m.char);
+    qr('arQr', u); $('arGo').href = u; $('arBox').hidden = false;
+  }
+})();
+</script>
+<script src="i18n.js" defer></script>
+</body>
+</html>
