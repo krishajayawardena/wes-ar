@@ -105,6 +105,13 @@ window.WES_CHARACTERS = {
   "model": "models/butha-sanniya.glb",
   "anchor": "sanni-12"
  },
+ "amukku-sanniya": {
+  "name": "Amukku Sanniya",
+  "description": "Vomiting, stomach cramps, and body twisting/trembling.",
+  "category": "sanni-yakuma.html",
+  "model": "models/amukku-sanniya.glb",
+  "anchor": "sanni-05"
+ },
  "kana-sanniya": {
   "name": "Kana Sanniya",
   "description": "Blindness and severe eye diseases.",
@@ -118,6 +125,20 @@ window.WES_CHARACTERS = {
   "category": "sanni-yakuma.html",
   "model": "models/kora-sanniya.glb",
   "anchor": "sanni-10"
+ },
+ "bihiri-sanniya": {
+  "name": "Bihiri Sanniya",
+  "description": "Deafness and loss of hearing.",
+  "category": "sanni-yakuma.html",
+  "model": "models/bihiri-sanniya.glb",
+  "anchor": "sanni-15"
+ },
+ "golu-sanniya": {
+  "name": "Golu Sanniya",
+  "description": "Dumbness and speech loss.",
+  "category": "sanni-yakuma.html",
+  "model": "models/golu-sanniya.glb",
+  "anchor": "sanni-11"
  },
  "demala-sanniya": {
   "name": "Demala Sanniya",
@@ -146,6 +167,13 @@ window.WES_CHARACTERS = {
   "category": "kolam.html",
   "model": "models/police-kolama.glb",
   "anchor": "police-kolama"
+ },
+ "murthu-sanniya": {
+  "name": "Murthu Sanniya",
+  "description": "Absent-mindedness, sweating and burning sensations.",
+  "category": "sanni-yakuma.html",
+  "model": "models/murthu-sanniya.glb",
+  "anchor": "sanni-08"
  },
  "gara-yaka": {
   "name": "Gara Yakka",
